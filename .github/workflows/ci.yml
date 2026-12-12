@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: test + release build
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: renderer/package-lock.json
+
+      # The Tauri app embeds renderer/dist at compile time; without it the
+      # build script fails before Rust is even reached.
+      - name: Build frontend
+        working-directory: renderer
+        run: |
+          npm ci
+          npm run build
+
+      - name: Test
+        run: .\scripts\build.ps1 test --workspace --locked
+
+      # Also stages the cdylib plugins into target\release\plugins\ (build.ps1
+      # calls stage-plugins.ps1 on success) and fails if staging breaks.
+      - name: Build release
+        run: .\scripts\build.ps1 build --release --locked --workspace
+
+      - name: Smoke test CLI
+        run: |
+          .\target\release\toolbox.exe doctor
+          .\target\release\toolbox.exe plugin list

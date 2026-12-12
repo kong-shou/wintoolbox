@@ -1,0 +1,44 @@
+{
+  "type": "object",
+  "properties": {
+    "targets": {
+      "type": "array",
+      "title": "目标窗口",
+      "description": "每个目标在本次启动内只处理一次。全部处理完后台监控自动退出。",
+      "itemTitleField": "title",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "窗口标题",
+            "widget": "window-picker",
+            "minLength": 1,
+            "description": "可先用「扫描窗口」动作查看当前有哪些窗口。"
+          },
+          "matchMode": {
+            "type": "string",
+            "title": "匹配方式",
+            "enum": ["contains", "startswith", "exact"],
+            "enumLabels": ["包含", "开头匹配", "完全一致"],
+            "default": "contains"
+          },
+          "action": {
+            "type": "string",
+            "title": "处理方式",
+            "enum": ["close", "minimize"],
+            "enumLabels": ["关闭窗口", "最小化"],
+            "default": "close"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "启用",
+            "default": true
+          }
+        },
+        "required": ["title"]
+      }
+    }
+  }
+}

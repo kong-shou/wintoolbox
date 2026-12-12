@@ -1,0 +1,73 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/plugin-api",
+    "crates/toolbox-win",
+    "crates/toolbox-core",
+    "crates/toolbox-cli",
+    "crates/toolbox-app",
+    "crates/xtask",
+    "crates/plugins/audio-lan",
+    "crates/plugins/controller-media",
+    "crates/plugins/av-merger",
+    "crates/plugins/bgi-log",
+    "crates/plugins/bgi-harvest",
+    "crates/plugins/video-compressor",
+    "crates/plugins/window-closer",
+    "crates/plugins/speech-lan",
+]
+
+# toolbox-cli 与 toolbox-app 都依赖 toolbox-core / plugin-api，
+# 后者不得依赖 tauri（否则 CLI 编译不出来）。
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.83"
+license = "MIT"
+authors = ["kong-shou"]
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+# preserve_order：Value 的 Object 用 IndexMap 而非 BTreeMap。
+# 没有它，插件 schema.json 里声明的字段顺序会被切成字母序
+# （实测 `message, count` 变成 `count, message`），配置界面顺序失控。
+serde_json = { version = "1", features = ["preserve_order"] }
+clap = { version = "4", features = ["derive"] }
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_System_Console",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_System_Power",
+    "Win32_System_SystemInformation",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_Storage_FileSystem",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_System_Com",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Media_Audio",
+    "Win32_Media_Multimedia",
+] }
+plugin-api = { path = "crates/plugin-api" }
+toolbox-win = { path = "crates/toolbox-win" }
+toolbox-core = { path = "crates/toolbox-core" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+# 快速迭代用：改插件后几分钟出 exe，不做 LTO、开增量。出货仍用 --release。
+# 用法：cargo build --profile fast -p toolbox-app
+[profile.fast]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+strip = false
+# 注意：不设置 panic = "abort"。
+# 插件 action 依赖 std::panic::catch_unwind 兜住 panic（见技术方案 8 章 R8），
+# abort 会让 catch_unwind 彻底失效，宿主直接终止。

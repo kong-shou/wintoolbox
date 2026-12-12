@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "properties": {
+    "message": {
+      "type": "string",
+      "title": "示例文本",
+      "widget": "textbox",
+      "default": "hello",
+      "minLength": 1
+    },
+    "count": {
+      "type": "number",
+      "title": "重复次数",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 10
+    }
+  }
+}

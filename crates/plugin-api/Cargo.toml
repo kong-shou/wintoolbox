@@ -1,0 +1,11 @@
+[package]
+name = "plugin-api"
+description = "插件契约：宿主与插件之间唯一的交点。不得依赖 tauri。"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }

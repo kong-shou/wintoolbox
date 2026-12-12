@@ -1,0 +1,280 @@
+/* 计划页：任务卡片 + 内联编辑表单。与设置页同款密度，但只有一种"卡片堆叠"。 */
+
+.sc {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 880px;
+  margin-top: 12px;
+}
+
+.sc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sc-hint {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.sc-card {
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.sc-card.is-editing {
+  border-color: var(--accent);
+}
+
+.sc-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sc-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sc-name {
+  font-weight: 600;
+}
+
+.sc-badge {
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.sc-badge.is-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.sc-meta {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.sc-meta.is-dim {
+  color: var(--text-tertiary);
+}
+
+.sc-meta code {
+  font-family: "Cascadia Mono", Consolas, monospace;
+}
+
+.sc-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.sc-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.sc-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.sc-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.sc-btn.is-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 500;
+}
+
+.sc-btn.is-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.sc-btn.is-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.sc-empty {
+  padding: 28px 16px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-card);
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ── 编辑表单 ── */
+.sc-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.sc-row:last-of-type {
+  border-bottom: none;
+}
+
+.sc-row.is-column {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.sc-row.is-danger-row {
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-control);
+  padding: 8px 10px;
+  color: var(--danger);
+  font-size: 12px;
+}
+
+.sc-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 96px;
+  flex: 0 0 auto;
+  font-size: 13px;
+}
+
+.sc-label .sc-hint {
+  font-size: 11px;
+}
+
+.sc-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  padding: 0 10px;
+  background: var(--bg-app);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.sc-input.is-narrow {
+  flex: 0 0 140px;
+}
+
+.sc-textarea {
+  width: 100%;
+  padding: 8px 10px;
+  background: var(--bg-app);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  color: var(--text-primary);
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.sc-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.sc-dim {
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.sc-seg {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--bg-app);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+.sc-seg-item {
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 5px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.sc-seg-item.is-active {
+  background: var(--bg-active);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.sc-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+.sc-note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+/* 开关（与设置页同款，但独立样式名避免跨页依赖） */
+.sc-switch {
+  flex: 0 0 auto;
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--border-strong);
+  transition: background 0.15s ease;
+}
+
+.sc-switch.is-on {
+  background: var(--accent);
+}
+
+.sc-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  transition: transform 0.15s ease;
+}
+
+.sc-switch.is-on .sc-switch-knob {
+  transform: translateX(20px);
+}

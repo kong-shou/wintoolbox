@@ -1,0 +1,288 @@
+/* 主界面概览（A6）：一排概览卡片 + 三段列表。 */
+.hp {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 980px;
+  margin-top: 12px;
+}
+
+.hp-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+/* 概览卡片 */
+.hp-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  text-align: left;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  color: var(--text-primary);
+}
+
+.hp-card:hover:not(.is-static):not(:disabled) {
+  border-color: var(--accent);
+}
+
+.hp-card:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.hp-card.is-bad {
+  border-color: var(--warning);
+}
+
+.hp-card-label {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.hp-card-value {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.hp-card-foot {
+  font-size: 12px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 段落 */
+.hp-section {
+  padding: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.hp-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.hp-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.hp-btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+.hp-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.hp-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.hp-hint {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* 运行中插件 */
+.hp-running {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hp-running li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hp-running-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: var(--radius-control);
+  text-align: left;
+}
+
+.hp-running-main:hover {
+  background: var(--bg-hover);
+}
+
+.hp-name {
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.hp-dim {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 状态点（与插件页同款语义） */
+.hp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  background: var(--text-tertiary);
+}
+
+.hp-dot.is-running,
+.hp-dot.is-ok {
+  background: var(--success);
+}
+
+.hp-dot.is-error,
+.hp-dot.is-err {
+  background: var(--danger);
+}
+
+.hp-dot.is-warn {
+  background: var(--warning);
+}
+
+/* 最近活动 */
+.hp-logs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+}
+
+.hp-logs li {
+  display: grid;
+  grid-template-columns: 180px 44px 120px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.hp-logs li:hover {
+  background: var(--bg-hover);
+}
+
+.hp-log-time {
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hp-log-level {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.hp-log-level.is-debug {
+  color: var(--text-tertiary);
+}
+
+.hp-log-level.is-warn {
+  color: var(--warning);
+}
+
+.hp-log-level.is-error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.hp-log-source {
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hp-log-msg {
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+
+.hp-logs li.is-error .hp-log-msg {
+  color: var(--danger);
+}
+
+/* 环境自检 */
+.hp-checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.hp-checks li {
+  display: grid;
+  grid-template-columns: 8px 92px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.hp-checks li:hover {
+  background: var(--bg-hover);
+}
+
+.hp-check-name {
+  color: var(--text-secondary);
+}
+
+.hp-check-detail {
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: text;
+}

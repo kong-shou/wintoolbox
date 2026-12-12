@@ -1,0 +1,19 @@
+[package]
+name = "toolbox-cli"
+description = "命令行接口：不经 GUI 直接调用插件，输出 JSON 供外部程序与 AI 使用。"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "toolbox"
+path = "src/main.rs"
+
+[dependencies]
+plugin-api = { workspace = true }
+toolbox-core = { workspace = true }
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+windows-sys = { workspace = true }

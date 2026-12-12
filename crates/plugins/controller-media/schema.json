@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "properties": {
+    "exePath": {
+      "type": "string",
+      "title": "程序路径",
+      "widget": "path-picker",
+      "format": "file",
+      "default": "",
+      "description": "ControllerMedia.exe 的完整路径。注意要选 ControllerMedia\\ 子目录里那份——旧版根目录也有一份，配置各读各的。"
+    },
+    "iniPath": {
+      "type": "string",
+      "title": "配置文件路径",
+      "widget": "path-picker",
+      "format": "file",
+      "default": "",
+      "description": "留空 = 与程序同目录的 ControllerMedia.ini。只用于在「检查状态」里显示路径；插件不写这个文件，配置请到程序设置窗口里改。"
+    },
+    "tailLines": {
+      "type": "number",
+      "title": "日志行数",
+      "default": 40,
+      "minimum": 1,
+      "maximum": 500,
+      "description": "「查看日志」动作返回最后多少行。"
+    }
+  }
+}

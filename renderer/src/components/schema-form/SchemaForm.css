@@ -1,0 +1,278 @@
+.sf-root {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sf-field {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.sf-label {
+  padding-top: 7px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.sf-required {
+  margin-left: 3px;
+  color: var(--danger);
+}
+
+/* 字段级错误：控件边框变红 + 下方一行说明。
+   来源是后端 ErrorPayload.field（如 targets[0].title），
+   由 normalizeFieldPath 归一化后匹配这里的路径。 */
+.sf-field.has-error .sf-input,
+.sf-field.has-error .wpx-toggle {
+  border-color: var(--danger);
+  background: rgba(220, 38, 38, 0.06);
+}
+
+.sf-field.has-error .sf-input:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.18);
+}
+
+.sf-field.has-error .sf-label {
+  color: var(--danger);
+}
+
+/* 错误数组行：左侧红色指示条 */
+.sf-array-row:has(.has-error) {
+  border-left: 3px solid var(--danger);
+}
+
+.sf-error {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--danger);
+}
+
+.sf-control {
+  min-width: 0;
+}
+
+.sf-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.sf-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg-active);
+}
+
+.sf-textarea {
+  height: auto;
+  min-height: 72px;
+  padding: 8px 10px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+select.sf-input {
+  cursor: pointer;
+}
+
+.sf-hint {
+  margin: 5px 0 0;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* 开关 */
+.sf-switch {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  margin-top: 5px;
+  padding: 0;
+  border-radius: 11px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-app);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.sf-switch.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.sf-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  transition: transform 0.15s, background 0.15s;
+}
+
+.sf-switch.is-on .sf-knob {
+  transform: translateX(18px);
+  background: #fff;
+}
+
+/* 数字 */
+.sf-number {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sf-number .sf-input {
+  width: 120px;
+}
+
+.sf-range {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* 数组 */
+.sf-array {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sf-array-row {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-app);
+}
+
+.sf-array-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.sf-array-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.sf-array-del {
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.sf-array-del:hover {
+  background: var(--bg-hover);
+  color: var(--danger);
+}
+
+.sf-array-add {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.sf-array-add:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* 嵌套对象 */
+.sf-nested {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-app);
+}
+
+.sf-nested .sf-field {
+  grid-template-columns: 120px 1fr;
+}
+
+.sf-empty {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+/* 错误汇总条：表单顶部显示 */
+.sf-error-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-control);
+  background: rgba(220, 38, 38, 0.08);
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.sf-error-summary-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--danger);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* 按键捕获：输入框 + 捕获按钮 */
+.sf-keycapture {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sf-keycapture .sf-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.sf-keycapture-btn {
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.sf-keycapture-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.sf-keycapture.is-capturing .sf-keycapture-btn {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}

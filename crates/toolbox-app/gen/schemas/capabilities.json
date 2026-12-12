@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"主窗口的基础能力：窗口控制由前端自绘标题栏触发","local":true,"windows":["main"],"permissions":["core:default","core:window:allow-minimize","core:window:allow-toggle-maximize","core:window:allow-close","core:window:allow-start-dragging","core:window:allow-is-maximized","dialog:default"]}}

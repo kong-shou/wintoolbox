@@ -1,0 +1,63 @@
+/* 设计令牌。浅色为默认，深色通过 data-theme="dark" 覆盖（跟随系统时由 JS 设置）。 */
+
+:root {
+  --radius-window: 12px;
+  --radius-card: 8px;
+  --radius-control: 6px;
+
+  --titlebar-h: 44px;
+  --sidebar-w: 216px;
+
+  --accent: #0c447c;
+  --accent-hover: #185fa5;
+  --accent-fg: #ffffff;
+
+  --bg-app: #f3f3f3;
+  --bg-sidebar: #ebebeb;
+  --bg-card: #ffffff;
+  /* 背景图开启后用的半透明面：标题栏/侧栏（--bg-surface）与卡片（--bg-card-floating） */
+  --bg-surface: rgba(235, 235, 235, 0.8);
+  --bg-card-floating: rgba(255, 255, 255, 0.92);
+  --bg-hover: rgba(0, 0, 0, 0.05);
+  --bg-active: rgba(12, 68, 124, 0.1);
+
+  --text-primary: #1a1a1a;
+  --text-secondary: #5f5e5a;
+  --text-tertiary: #8a8a85;
+
+  --border: rgba(0, 0, 0, 0.09);
+  --border-strong: rgba(0, 0, 0, 0.18);
+
+  --danger: #c42b1c;
+  --success: #0f7b3f;
+  --warning: #9d5d00;
+
+  --shadow-window: 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+
+[data-theme="dark"] {
+  --accent: #4a9eff;
+  --accent-hover: #6cb0ff;
+  --accent-fg: #0b1a2b;
+
+  --bg-app: #1f1f1f;
+  --bg-sidebar: #262626;
+  --bg-card: #2d2d2d;
+  --bg-surface: rgba(38, 38, 38, 0.8);
+  --bg-card-floating: rgba(45, 45, 45, 0.92);
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-active: rgba(74, 158, 255, 0.16);
+
+  --text-primary: #f2f2f2;
+  --text-secondary: #a8a8a3;
+  --text-tertiary: #7a7a75;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --danger: #ff6b5e;
+  --success: #4ade80;
+  --warning: #fbbf24;
+
+  --shadow-window: 0 8px 32px rgba(0, 0, 0, 0.5);
+}

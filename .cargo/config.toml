@@ -1,0 +1,3 @@
+[alias]
+# `cargo xtask <cmd>` → 运行工程自动化工具
+xtask = "run --quiet --package xtask --"

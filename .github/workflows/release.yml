@@ -1,0 +1,96 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: build + publish
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: renderer/package-lock.json
+
+      - name: Build frontend
+        working-directory: renderer
+        run: |
+          npm ci
+          npm run build
+
+      - name: Test
+        run: .\scripts\build.ps1 test --workspace --locked
+
+      - name: Build release
+        run: .\scripts\build.ps1 build --release --locked --workspace
+
+      - name: Stage dynamic plugins
+        run: .\scripts\stage-plugins.ps1 -Profile release -SkipBuild
+
+      - name: Package portable zip
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $ver = "${{ github.ref_name }}".TrimStart('v', 'V')
+          $name = "WinToolbox-$ver-windows-x64"
+          $stage = "dist\staging\$name"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+
+          Copy-Item target\release\toolbox-app.exe $stage
+          Copy-Item target\release\toolbox.exe     $stage
+          # ASCII name on purpose: Compress-Archive does not always set the zip
+          # UTF-8 name flag and non-ASCII entries show up as mojibake.
+          Copy-Item docs\portable-notes.txt (Join-Path $stage "README.txt")
+          Copy-Item README.md, README.en.md, CHANGELOG.md, LICENSE $stage
+          New-Item -ItemType Directory -Force -Path (Join-Path $stage "plugins") | Out-Null
+          Copy-Item target\release\plugins\*.dll (Join-Path $stage "plugins")
+
+          $zip = "dist\$name.zip"
+          if (Test-Path $zip) { Remove-Item $zip -Force }
+          Compress-Archive -Path "$stage\*" -DestinationPath $zip -CompressionLevel Optimal
+
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          "$hash  $name.zip" | Out-File "$zip.sha256" -Encoding ascii -NoNewline
+          Write-Host "packaged $zip"
+
+      - name: Extract release notes from CHANGELOG
+        shell: pwsh
+        run: |
+          $ver = "${{ github.ref_name }}".TrimStart('v', 'V')
+          $notes = [System.Collections.Generic.List[string]]::new()
+          $capturing = $false
+          foreach ($line in (Get-Content CHANGELOG.md -Encoding UTF8)) {
+            if ($line -match ("^## \[" + [regex]::Escape($ver) + "\]")) { $capturing = $true; continue }
+            if ($capturing) { if ($line -match "^## \[") { break }; $notes.Add($line) }
+          }
+          $body = ($notes -join "`n").Trim()
+          if ([string]::IsNullOrWhiteSpace($body)) { $body = "Release $ver" }
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Set-Content -Path dist\release-notes.md -Value $body -Encoding UTF8
+          Write-Host $body
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: WinToolbox ${{ github.ref_name }}
+          body_path: dist/release-notes.md
+          files: |
+            dist/*.zip
+            dist/*.zip.sha256
+          generate_release_notes: true

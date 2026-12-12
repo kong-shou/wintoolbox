@@ -1,0 +1,20 @@
+[package]
+name = "audio-lan"
+description = "局域网音频 插件（接收安卓端推来的 PCM 裸流并直接播放）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+# cdylib：编成 DLL，由工具箱运行时加载（见 toolbox-core::dynplug）；
+# rlib 保留给 examples/listen.rs 和 cargo test 用。
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+plugin-api = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+# WASAPI（Win32::Media::Audio + Win32::System::Com）：shared mode 事件驱动直接播 PCM，
+# 不经过重采样；COM 接口的 vtable 在 src/lib.rs 里按头文件顺序手写（windows-sys 不导出）
+windows-sys = { workspace = true }

@@ -1,0 +1,11 @@
+[package]
+name = "toolbox-win"
+description = "Win32 薄封装：窗口枚举等插件与宿主共用的系统能力"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+windows-sys = { workspace = true }

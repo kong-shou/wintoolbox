@@ -1,0 +1,21 @@
+# build artifacts
+/target
+**/target
+node_modules/
+renderer/dist/
+renderer/.vite/
+/dist/
+
+# native / editor noise
+*.pdb
+*.log
+*.bak
+*.orig
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# python scratch used by the dev-only GUI self-check scripts
+__pycache__/
+*.pyc

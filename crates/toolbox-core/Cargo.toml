@@ -1,0 +1,19 @@
+[package]
+name = "toolbox-core"
+description = "插件运行时：注册表、配置、日志、数据目录。不得依赖 tauri。"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+controller-media = { path = "../plugins/controller-media" }
+av-merger = { path = "../plugins/av-merger" }
+bgi-log = { path = "../plugins/bgi-log" }
+bgi-harvest = { path = "../plugins/bgi-harvest" }
+video-compressor = { path = "../plugins/video-compressor" }
+window-closer = { path = "../plugins/window-closer" }
+plugin-api = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+windows-sys = { workspace = true }

@@ -1,0 +1,42 @@
+{
+  "type": "object",
+  "properties": {
+    "logDir": {
+      "type": "string",
+      "title": "BetterGI 日志目录",
+      "widget": "path-picker",
+      "format": "directory",
+      "default": "D:\\Program Files\\BetterGI\\log",
+      "minLength": 1,
+      "description": "只读这个目录；插件不会删除或修改任何日志文件。"
+    },
+    "date": {
+      "type": "string",
+      "title": "统计日期",
+      "default": "",
+      "description": "留空 = 昨天；填 latest 用最新一份日志；填 YYYYMMDD（如 20261024）指定某天。"
+    },
+    "maxProcessMB": {
+      "type": "number",
+      "title": "解析上限 (MB)",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 500,
+      "description": "单个日志超过这个大小就跳过不解析（旧脚本默认 10MB，同样的策略）。"
+    },
+    "deleteOverMB": {
+      "type": "number",
+      "title": "清理候选阈值 (MB)",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 2000,
+      "description": "「日志体检」只把超过这个大小的文件列成候选，不删除。旧脚本会直接删，此处刻意移除。"
+    },
+    "writeReport": {
+      "type": "boolean",
+      "title": "写 Markdown 报告",
+      "default": true,
+      "description": "报告写到插件数据目录的 reports\\log_<日期>.md。"
+    }
+  }
+}

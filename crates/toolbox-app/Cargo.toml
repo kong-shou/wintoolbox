@@ -1,0 +1,21 @@
+[package]
+name = "toolbox-app"
+description = "GUI 入口（WinToolbox.exe，windows subsystem）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# protocol-asset：背景图片（A5）由 webview 通过 asset 协议加载，
+# 白名单是运行时的（`asset_protocol_scope()`），只放行设置里那一张图。
+tauri = { version = "2", features = ["tray-icon", "protocol-asset"] }
+tauri-plugin-dialog = "2"
+plugin-api = { workspace = true }
+toolbox-win = { workspace = true }
+toolbox-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

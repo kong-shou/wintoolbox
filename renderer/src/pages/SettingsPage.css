@@ -1,0 +1,382 @@
+/* 设置页：分组卡片 + 左标签右控件。行之间用细分隔线，避免一堆边框。 */
+.st {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 880px;
+  margin-top: 12px;
+}
+
+.st-card {
+  padding: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.st-card-title {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+}
+
+.st-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.st-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.st-row-label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.st-row-hint {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.st-path {
+  color: var(--text-tertiary);
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 560px;
+  user-select: text;
+}
+
+.st-actions {
+  display: flex;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.st-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.st-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.st-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.st-btn.is-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* 主题分段控件 */
+.st-seg {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--bg-app);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  flex: 0 0 auto;
+}
+
+.st-seg-item {
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 5px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.st-seg-item:hover {
+  color: var(--text-primary);
+}
+
+.st-seg-item.is-active {
+  background: var(--bg-active);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.st-seg-item:disabled {
+  opacity: 0.45;
+  cursor: default;
+  color: var(--text-secondary);
+}
+
+/* 强调色色板 */
+.st-swatches {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.st-swatch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.st-swatch:hover {
+  background: var(--bg-hover);
+}
+
+.st-swatch.is-active {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.st-swatch-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.st-badge {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.st-badge.is-bad {
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+.st-badge.is-warn {
+  color: var(--warning);
+  border: 1px solid var(--warning);
+}
+
+.st-row-hint.is-warn {
+  color: var(--warning);
+}
+
+/* 开关 */
+.st-switch {
+  flex: 0 0 auto;
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--border-strong);
+  transition: background 0.15s ease;
+}
+
+.st-switch.is-on {
+  background: var(--accent);
+}
+
+.st-switch:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.st-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  transition: transform 0.15s ease;
+}
+
+.st-switch.is-on .st-switch-knob {
+  transform: translateX(20px);
+}
+
+/* 背景滑块（透明度 / 模糊 / 遮罩）
+ * 用原生 range 保持键盘可操作；只重画轨道与滑块，避免自绘拖拽的边界 bug。 */
+.st-slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 260px;
+}
+
+.st-slider {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 16px;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.st-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-strong);
+}
+
+.st-slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-card);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+.st-slider:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.st-slider-val {
+  width: 52px;
+  flex: 0 0 auto;
+  text-align: right;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 背景没选图时整行变灰：不放"拖了没反应"的控件 */
+.st-row.is-muted .st-row-label,
+.st-row.is-muted .st-slider-val {
+  opacity: 0.6;
+}
+
+/* 旧启动项列表 */
+.st-legacy {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.st-legacy li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.st-legacy code {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  color: var(--text-primary);
+}
+
+/* 关于：键值行与组件表 */
+.st-kv {
+  display: flex;
+  gap: 16px;
+  padding: 6px 0;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+.st-kv-key {
+  width: 96px;
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+}
+
+.st-kv-val {
+  color: var(--text-primary);
+  user-select: text;
+}
+
+.st-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+  font-size: 12px;
+}
+
+.st-table th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  padding: 0 8px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.st-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.st-table tr:last-child td {
+  border-bottom: none;
+}
+
+.st-mono {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  color: var(--text-secondary);
+}
+
+.st-dim {
+  color: var(--text-tertiary);
+}
+
+.st-hint {
+  margin: 8px 0 0;
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.st-warn {
+  margin: 10px 0 0;
+  color: var(--warning);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.st-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+.st-note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  word-break: break-all;
+}

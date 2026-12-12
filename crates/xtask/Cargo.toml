@@ -1,0 +1,11 @@
+[package]
+name = "xtask"
+description = "工程自动化：new-plugin 生成插件骨架并自动注册"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "xtask"
+path = "src/main.rs"

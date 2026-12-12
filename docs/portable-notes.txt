@@ -1,0 +1,68 @@
+# WinToolbox 便携版运行说明
+
+版本：0.1.0
+适用系统：Windows 10 1809+ / Windows 11（x64）
+
+## 这是什么
+
+一个单窗口的 Windows 工具箱。功能以**内置插件**提供，不需要 Python、不需要安装运行时：
+
+- **窗口清理器**：按标题关闭/最小化窗口（常驻，可设「随工具箱启动」）
+- **音视频合并**：视频 + 音频合成一个文件（需要 FFmpeg）
+- **手柄媒体控制**：包装原来的 ControllerMedia.exe（见下）
+- **视频压缩器**：批量压缩（需要 FFmpeg，支持 NVENC）
+- **BGI 每日收获 / BGI 日志日报**：BetterGI 数据统计与日报
+- **计划**：给插件的动作排定时（每天几点 / 每隔多久）
+
+命令行入口是 `toolbox.exe`（和 GUI 共用同一份配置与插件）：
+
+```powershell
+toolbox.exe doctor                                   # 环境自检
+toolbox.exe plugin list                              # 看插件
+toolbox.exe plugin run av-merger merge --dry-run     # 危险动作先预演
+toolbox.exe plugin run bgi-harvest run               # 跑一次每日收获
+```
+
+## 怎么运行
+
+1. 整个文件夹解压到任意位置（**不要只拷 exe**，`toolbox.exe` 建议一起留着）。
+2. 双击 `toolbox-app.exe`。
+3. 首次运行会自己建数据目录：`%APPDATA%\WinToolbox\`
+   （设置 `config.json`、插件配置 `plugins\<id>\config.json`、日志 `logs\toolbox.log`、
+   定时任务 `schedules.json`）。卸载 = 删掉程序目录 + 这个数据目录。
+
+**没有安装包，不需要管理员权限。** 想开机自启请用应用内「设置 → 开机自启」
+（写 HKCU 的 Run 项），不要手工塞注册表——那样会指向你解压的临时位置。
+
+## 可能会遇到的三件事
+
+1. **SmartScreen 拦截**：exe 没有代码签名，Windows 会提示"未知发布者"。
+   点「更多信息 → 仍要运行」即可；介意的话自己用 signtool 签一下。
+2. **缺 FFmpeg**：视频压缩和音视频合并需要 `ffmpeg.exe` / `ffprobe.exe` 在 PATH 里
+   （`winget install Gyan.FFmpeg`）。「设置 → 关于」里能看到有没有找到。
+3. **WebView2**：Windows 11 自带。Windows 10 若没装过，程序启动会白屏/报错，
+   装一次 Microsoft Edge WebView2 Runtime 即可。
+
+## 手柄媒体控制（controller-media）说明
+
+这个插件**不重写**原来的 `ControllerMedia.exe`，只是把它包进工具箱：启停进程、
+读写它的 `ControllerMedia.ini`、看它的日志。
+
+- 需要你在插件配置里把「程序路径」指到你的 `ControllerMedia.exe`。
+- 配置只在 exe 启动时读，所以改完要用「写入配置并重启」。
+- 映射表（手柄/键鼠触发 → 动作）仍在 ControllerMedia 自带的设置窗口里改。
+- 插件页的「模拟手柄输入」可以反过来**造手柄输入**：电脑端需要一个 Xbox 360 虚拟手柄
+  （装 ViGEmBus 驱动即可，客户端 DLL 已内置；没装时动作会提示下载地址）；
+  安卓端走 `adb shell input gamepad`（只有按键，没有摇杆轴，需已授权 USB 调试）。
+- 还能把**键盘键变成手柄按键**：打开「启用键盘热键」，在「热键表」里点「添加一项」，
+  左边点「捕获」后按一下键盘/鼠标键（也可以手填），右边填 `A`，再点「应用热键」。
+  模式选「连发开关」时，按一下开始连续发，再按同一个键停止（手机端一次 keyevent 只算一次）。
+  适合没有实体手柄，或想用键盘快捷触发手柄动作的情况。
+- 游戏以管理员运行时，普通权限的钩子收不到输入——需要以管理员身份启动它。
+- 注意旧版留下的两个开机自启项（`ControllerMedia`、`WindowCloser`）：
+  应用启动时会在「设置」里提示，一键清理后可改用工具箱自己的「随工具箱启动」。
+
+## 数据备份
+
+「设置 → 导出备份」会把外观设置 + 全部插件配置写成一个 JSON；
+换机器时把它拷过去，在新机器上「从备份恢复」即可（定时任务不在备份里，需要重建）。

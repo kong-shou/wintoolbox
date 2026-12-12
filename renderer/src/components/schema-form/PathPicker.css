@@ -1,0 +1,53 @@
+/* PathPicker — 文件/目录选择器 */
+
+.ppx {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ppx-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.ppx-row .sf-input {
+  flex: 1;
+  min-width: 0; /* 允许收缩 */
+  font-family: var(--mono, "Cascadia Code", "Consolas", monospace);
+  font-size: 12.5px;
+}
+
+.ppx-toggle {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.ppx-toggle:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.ppx-toggle:active:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.ppx-toggle:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ppx-err {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--danger);
+}

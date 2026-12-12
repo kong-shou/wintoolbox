@@ -1,0 +1,460 @@
+.pp-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 20px;
+  align-items: start;
+  margin-top: 16px;
+}
+
+/* 左侧插件列表 */
+.pp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pp-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-control);
+  text-align: left;
+}
+
+.pp-item:hover {
+  background: var(--bg-hover);
+}
+
+.pp-item.is-active {
+  background: var(--bg-active);
+}
+
+.pp-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pp-state {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.pp-state.is-running {
+  color: var(--success);
+}
+
+.pp-state.is-error {
+  color: var(--danger);
+}
+
+/* 右侧详情 */
+.pp-detail {
+  min-width: 0;
+}
+
+.pp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.pp-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.pp-meta {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.pp-actions {
+  display: flex;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.pp-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+.pp-btn.is-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* 常驻插件的启动/停止：主操作强调 */
+.pp-btn.is-primary {
+  background: var(--accent, #0078d4);
+  border-color: var(--accent, #0078d4);
+  color: #fff;
+}
+
+.pp-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* 配置卡片 */
+.pp-card {
+  padding: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.pp-card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pp-card-title {
+  font-weight: 500;
+}
+
+.pp-card-note {
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.pp-raw {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.pp-raw summary {
+  cursor: pointer;
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.pp-raw pre {
+  margin: 10px 0 0;
+  padding: 10px;
+  max-height: 220px;
+  overflow: auto;
+  background: var(--bg-app);
+  border-radius: var(--radius-control);
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  user-select: text;
+}
+
+.pp-hint {
+  color: var(--text-secondary);
+}
+
+.pp-error {
+  color: var(--danger);
+}
+
+.pp-spacer {
+  flex: 1 1 auto;
+}
+
+.pp-result {
+  margin: 16px 0 0;
+  padding: 12px;
+  max-height: 240px;
+  overflow: auto;
+  background: var(--bg-app);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+/* ── A8：列表状态点、概览子页、右键菜单 ── */
+
+.pp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  background: var(--text-tertiary);
+}
+
+.pp-dot.is-running {
+  background: var(--success);
+}
+
+.pp-dot.is-error {
+  background: var(--danger);
+}
+
+.pp-dot.is-disabled {
+  background: transparent;
+  border: 1px solid var(--text-tertiary);
+}
+
+.pp-item {
+  gap: 8px;
+}
+
+.pp-item .pp-name {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* 从配置子页返回概览 */
+.pp-back {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.pp-back:hover {
+  text-decoration: underline;
+}
+
+/* 停用横幅 */
+.pp-banner {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-control);
+  color: var(--warning);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* 动作清单 */
+.pp-actions-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pp-actions-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.pp-actions-list li:hover {
+  background: var(--bg-hover);
+}
+
+.pp-action-name {
+  color: var(--text-primary);
+}
+
+.pp-action-id {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  color: var(--text-tertiary);
+}
+
+.pp-tag {
+  padding: 1px 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  color: var(--text-tertiary);
+  font-size: 11px;
+}
+
+.pp-tag.is-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* 概览页的紧凑日志列表 */
+.pp-logs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 220px;
+  overflow: auto;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+}
+
+.pp-logs li {
+  display: grid;
+  grid-template-columns: 84px 40px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.pp-logs li:hover {
+  background: var(--bg-hover);
+}
+
+.pp-log-time {
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-log-level {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.pp-log-level.is-warn {
+  color: var(--warning);
+}
+
+.pp-log-level.is-error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.pp-log-msg {
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+
+/* 右键菜单 */
+.pp-menu {
+  position: fixed;
+  z-index: 50;
+  min-width: 168px;
+  padding: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pp-menu-item {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 5px;
+  text-align: left;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.pp-menu-item:hover {
+  background: var(--bg-hover);
+}
+
+/* 拖放覆盖层：Tauri 的原生拖放不发 DOM 事件，只能靠 drag-enter/leave 自己画提示 */.pp-drop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.pp-drop-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 22px;
+  max-width: 420px;
+  background: var(--bg-card);
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius-card);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.pp-drop-box strong {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+/* 启动行为：随工具箱启动的开关 */
+.pp-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pp-switch-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pp-switch-label {
+  font-size: 13px;
+}
+
+.pp-switch-hint {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  line-height: 1.5;
+}
+
+.pp-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--border-strong);
+  transition: background 0.15s ease;
+}
+
+.pp-switch.is-on {
+  background: var(--accent);
+}
+
+.pp-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  transition: transform 0.15s ease;
+}
+
+.pp-switch.is-on .pp-switch-knob {
+  transform: translateX(20px);
+}

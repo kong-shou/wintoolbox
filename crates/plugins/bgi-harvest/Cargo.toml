@@ -1,0 +1,14 @@
+[package]
+name = "bgi-harvest"
+description = "BGI 每日收获：从 BetterGI 日志统计拾取/路线/钓鱼/耗时，出 Markdown 报告"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+plugin-api = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+regex = "1"
+windows-sys = { workspace = true }
