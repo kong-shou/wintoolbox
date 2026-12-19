@@ -286,3 +286,1109 @@
   white-space: nowrap;
   user-select: text;
 }
+
+/* ══════════════════════════════════════════════════════════════
+ * 晨露工坊 · 主界面（leafy-mist）
+ * 只由 HomePage 的 leafy 分支渲染；上面的 .hp-* 经典规则保持原样。
+ * 颜色全部取自 tokens.css 的 leafy 变量，深浅主题自动切换。
+ * ══════════════════════════════════════════════════════════════ */
+
+/* 入场：位移 + 轻微缩放，只用 backwards 填充，
+ * 动画结束后交还 transform，hover / active 才能继续生效。 */
+@keyframes lm-home-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes lm-home-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.lm-home {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding-top: 4px;
+  padding-bottom: 10px;
+}
+
+/* ── 顶部轻标题 ── */
+.lm-home-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  animation: lm-home-fade 220ms var(--ease-out) backwards;
+}
+
+.lm-home-head-text {
+  min-width: 0;
+}
+
+.lm-home-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.28;
+  color: var(--text-primary);
+}
+
+.lm-home-subtitle {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.lm-home-refresh {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 150ms var(--ease-out),
+    box-shadow 180ms ease;
+}
+
+.lm-home-refresh:hover:not(:disabled) {
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  background: var(--accent-softer);
+  box-shadow: var(--shadow-card);
+}
+
+.lm-home-refresh:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.lm-home-refresh:disabled {
+  opacity: 0.74;
+  cursor: default;
+}
+
+.lm-home-refresh .ui-spinner {
+  width: 13px;
+  height: 13px;
+}
+
+/* ── 柔和错误条 ── */
+.lm-home-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  background: var(--danger-soft);
+  border: 1px solid color-mix(in srgb, var(--danger) 34%, transparent);
+  color: var(--danger-ink);
+  animation: lm-home-fade 200ms var(--ease-out) backwards;
+}
+
+.lm-home-error-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  margin-top: 1px;
+  color: var(--danger-ink);
+}
+
+.lm-home-error-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lm-home-error-text strong {
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.lm-home-error-text > span {
+  font-size: 11.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+
+.lm-home-error-close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: -2px -3px 0 0;
+  border-radius: 50%;
+  color: var(--danger-ink);
+  transition:
+    background-color 150ms ease,
+    transform 150ms var(--ease-out);
+}
+
+.lm-home-error-close:hover {
+  background: color-mix(in srgb, var(--danger) 16%, transparent);
+}
+
+.lm-home-error-close:active {
+  transform: scale(0.88);
+}
+
+/* ── 翡翠主状态卡 ──
+ * 插画是 16:9 全卡背景式构图（左侧留白、右侧四叶草+工具箱）：
+ * 右侧整幅铺满并右对齐，左侧叠深翠渐变 scrim 与文字区自然融合，
+ * 同时压深底色，保证白字在任何窗口宽度下都 ≥ 4.5:1。
+ * 图片加载前显示 CSS 翡翠渐变兜底。 */
+.lm-home-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 212px;
+  padding: 26px 30px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--hero-pill-border);
+  background:
+    radial-gradient(
+      90% 140% at 84% 18%,
+      color-mix(in srgb, var(--hero-glow) 34%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(128deg, var(--hero-from) 0%, var(--hero-to) 88%);
+  box-shadow: var(--hero-shadow), inset 0 1px 0 var(--hero-pill-border);
+  color: var(--hero-ink);
+  animation: lm-home-rise 260ms var(--ease-out) backwards;
+  animation-delay: calc(var(--lm-delay, 0) * 1ms);
+}
+
+.lm-home-hero-art {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  width: min(58%, 520px);
+  height: calc(100% + 16px);
+  z-index: 0;
+  display: none;
+  object-fit: cover;
+  object-position: 100% 50%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+  /* 极慢速呼吸浮动：位移只有 5px，上下多出的 8px 保证不露边 */
+  animation: lm-float 6.4s ease-in-out infinite;
+}
+
+.lm-home-hero-art.is-dawn {
+  display: block;
+}
+
+html[data-theme="dark"] .lm-home-hero-art.is-dawn {
+  display: none;
+}
+
+html[data-theme="dark"] .lm-home-hero-art.is-moon {
+  display: block;
+}
+
+.lm-home-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    /* 顶层：左侧保持 hero-from 本色，向右渐隐，抹平插画左缘接缝 */
+    linear-gradient(
+      90deg,
+      var(--hero-from) 0%,
+      color-mix(in srgb, var(--hero-from) 88%, transparent) 34%,
+      transparent 64%
+    ),
+    /* 中层：深翠压暗，托住白字对比度 */
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--hero-to) 78%, transparent) 0%,
+      color-mix(in srgb, var(--hero-to) 56%, transparent) 36%,
+      color-mix(in srgb, var(--hero-to) 20%, transparent) 58%,
+      transparent 78%
+    ),
+    /* 底层：底部轻压，让插画与卡片下缘衔接更稳 */
+    linear-gradient(
+      180deg,
+      transparent 60%,
+      color-mix(in srgb, var(--hero-to) 30%, transparent) 100%
+    );
+}
+
+.lm-home-hero-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  max-width: min(62%, 540px);
+}
+
+.lm-home-hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 12px 0 11px;
+  border-radius: var(--radius-pill);
+  /* 在 hero-pill-bg 的柔光下垫一层深翠底，白字对比度仍 ≥ 4.5:1 */
+  background:
+    linear-gradient(var(--hero-pill-bg), var(--hero-pill-bg)),
+    color-mix(in srgb, var(--hero-to) 66%, transparent);
+  border: 1px solid var(--hero-pill-border);
+  color: var(--hero-ink);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lm-home-hero-status-dot {
+  position: relative;
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--hero-dot);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--hero-dot) 20%, transparent);
+}
+
+.lm-home-hero-status.is-live .lm-home-hero-status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1.5px solid var(--hero-dot);
+  animation: lm-halo 2.4s var(--ease-out) infinite;
+  will-change: transform, opacity;
+}
+
+.lm-home-hero-status.is-care .lm-home-hero-status-dot {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--hero-dot) 26%, transparent);
+}
+
+.lm-home-hero-title {
+  margin: 14px 0 0;
+  font-size: clamp(23px, 2.5vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  color: var(--hero-ink);
+  text-wrap: balance;
+}
+
+.lm-home-hero-sub {
+  margin: 8px 0 0;
+  max-width: 32em;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: var(--hero-ink);
+}
+
+.lm-home-hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.lm-home-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 27px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background:
+    linear-gradient(var(--hero-pill-bg), var(--hero-pill-bg)),
+    color-mix(in srgb, var(--hero-to) 62%, transparent);
+  border: 1px solid var(--hero-pill-border);
+  color: var(--hero-ink);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.lm-home-hero-pill .ui-icon {
+  color: var(--hero-ink-soft);
+}
+
+.lm-home-hero-pill b {
+  margin: 0 1px;
+  font-weight: 700;
+}
+
+/* ── Bento 快捷卡：4 列；内容宽 < 760px 时 2×2 ── */
+.lm-home-bento-wrap {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.lm-home-bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@container (max-width: 759px) {
+  .lm-home-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 1010px) {
+    .lm-home-bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+.lm-home-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  padding: 14px 15px;
+  text-align: left;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  animation: lm-home-rise 230ms var(--ease-out) backwards;
+  animation-delay: calc(var(--lm-delay, 0) * 1ms);
+  transition:
+    transform 180ms var(--ease-out),
+    border-color 180ms ease,
+    box-shadow 200ms ease,
+    background-color 180ms ease;
+}
+
+.lm-home-tile:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+  box-shadow: var(--shadow-card-hover);
+}
+
+.lm-home-tile:active {
+  transform: scale(0.985);
+  transition-duration: 90ms;
+  box-shadow: var(--shadow-card);
+}
+
+.lm-home-tile.is-attention {
+  border-color: var(--accent-gold-border);
+  background:
+    linear-gradient(
+      158deg,
+      color-mix(in srgb, var(--accent-gold) 10%, transparent),
+      transparent 62%
+    ),
+    var(--bg-card);
+}
+
+.lm-home-tile.is-attention:hover {
+  border-color: var(--accent-gold);
+  box-shadow:
+    var(--shadow-card-hover),
+    0 0 0 3px color-mix(in srgb, var(--accent-gold) 14%, transparent);
+}
+
+.lm-home-tile.is-attention:active {
+  box-shadow: var(--shadow-card);
+}
+
+.lm-home-tile-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.lm-home-tile.is-attention .lm-home-tile-head {
+  padding-right: 42px;
+}
+
+.lm-home-tile-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  transition:
+    transform 220ms var(--ease-spring),
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.lm-home-tile.is-emerald .lm-home-tile-icon {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.lm-home-tile.is-mist .lm-home-tile-icon {
+  background: var(--mist-blue);
+  color: var(--mist-blue-ink);
+}
+
+.lm-home-tile.is-peach .lm-home-tile-icon {
+  background: var(--peach);
+  color: var(--accent-gold-ink);
+}
+
+.lm-home-tile.is-gold .lm-home-tile-icon {
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold-ink);
+}
+
+.lm-home-tile:hover .lm-home-tile-icon .ui-icon {
+  animation: lm-icon-pop 340ms var(--ease-spring);
+}
+
+.lm-home-tile-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+}
+
+.lm-home-tile-value {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  min-height: 30px;
+  margin-top: 12px;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lm-home-tile-value small {
+  margin-left: 2px;
+  font-size: 11.5px;
+  font-weight: 550;
+  letter-spacing: 0;
+  color: var(--text-secondary);
+}
+
+.lm-home-tile-value.is-word {
+  font-size: 22px;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+}
+
+.lm-home-tile-value.is-loading {
+  color: var(--text-tertiary);
+  letter-spacing: 0.06em;
+}
+
+.lm-home-tile-foot {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  min-width: 0;
+  margin-top: 5px;
+}
+
+.lm-home-tile-desc {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.lm-home-tile-arrow {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin: 0 -3px -2px 0;
+  border-radius: 50%;
+  color: var(--text-tertiary);
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    transform 220ms var(--ease-out);
+}
+
+.lm-home-tile:hover .lm-home-tile-arrow {
+  color: var(--accent-ink);
+  background: var(--accent-softer);
+  transform: translateX(2px);
+}
+
+.lm-home-tile.is-attention:hover .lm-home-tile-arrow {
+  color: var(--accent-gold-ink);
+  background: var(--accent-gold-soft);
+}
+
+.lm-home-tile.is-gold:hover .lm-home-tile-arrow {
+  color: var(--accent-gold-ink);
+  background: var(--accent-gold-soft);
+  transform: rotate(90deg);
+}
+
+.lm-home-tile-badge {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  min-width: 22px;
+  padding: 0 8px 0 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gold-soft);
+  border: 1px solid var(--accent-gold-border);
+  color: var(--accent-gold-ink);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  animation: lm-badge-pop 320ms var(--ease-spring) both;
+}
+
+.lm-home-tile-badge-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+}
+
+/* ── 可折叠「环境健康度」卡 ── */
+.lm-home-health {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+  animation: lm-home-rise 230ms var(--ease-out) backwards;
+  animation-delay: calc(var(--lm-delay, 0) * 1ms);
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.lm-home-health.is-attention {
+  border-color: var(--accent-gold-border);
+  background:
+    linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--accent-gold) 7%, transparent),
+      transparent 46%
+    ),
+    var(--bg-card);
+}
+
+.lm-home-health-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  text-align: left;
+  border-radius: calc(var(--radius-card) - 1px);
+  color: var(--text-primary);
+  transition:
+    background-color 170ms ease,
+    transform 130ms var(--ease-out);
+}
+
+.lm-home-health-head:hover {
+  background: var(--bg-hover);
+}
+
+.lm-home-health-head:active {
+  transform: scale(0.997);
+}
+
+.lm-home-health-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    transform 220ms var(--ease-spring);
+}
+
+.lm-home-health.is-attention .lm-home-health-icon {
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold-ink);
+}
+
+.lm-home-health-head:hover .lm-home-health-icon {
+  transform: scale(1.04);
+}
+
+.lm-home-health-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lm-home-health-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lm-home-health-title {
+  font-size: 13.5px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+}
+
+.lm-home-health-sep {
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+
+.lm-home-health-summary {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  transition: color 220ms ease;
+}
+
+.lm-home-health.is-attention .lm-home-health-summary {
+  color: var(--accent-gold-ink);
+}
+
+.lm-home-health-desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.lm-home-health-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gold-soft);
+  border: 1px solid var(--accent-gold-border);
+  color: var(--accent-gold-ink);
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  animation: lm-badge-pop 320ms var(--ease-spring) both;
+}
+
+.lm-home-health-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-gold) 18%, transparent);
+}
+
+.lm-home-health-chevron {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  transition:
+    transform 260ms var(--ease-out),
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.lm-home-health-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.lm-home-health-head:hover .lm-home-health-chevron {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.lm-home-health-body {
+  padding: 0 14px 12px;
+}
+
+.lm-home-health-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.lm-home-checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lm-home-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 13px;
+  transition: background-color 160ms ease;
+}
+
+.lm-home-check:hover {
+  background: var(--bg-hover);
+}
+
+.lm-home-check.is-warn {
+  background: color-mix(in srgb, var(--accent-gold) 7%, transparent);
+}
+
+.lm-home-check.is-err {
+  background: color-mix(in srgb, var(--danger) 7%, transparent);
+}
+
+.lm-home-check.is-warn:hover {
+  background: color-mix(in srgb, var(--accent-gold) 11%, transparent);
+}
+
+.lm-home-check.is-err:hover {
+  background: color-mix(in srgb, var(--danger) 11%, transparent);
+}
+
+.lm-home-check-mark {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 50%;
+}
+
+.lm-home-check.is-ok .lm-home-check-mark {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.lm-home-check.is-warn .lm-home-check-mark {
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold-ink);
+}
+
+.lm-home-check.is-err .lm-home-check-mark {
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+}
+
+.lm-home-check-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.lm-home-check-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lm-home-check-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.lm-home-check-state {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.lm-home-check.is-ok .lm-home-check-state {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.lm-home-check.is-warn .lm-home-check-state {
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold-ink);
+}
+
+.lm-home-check.is-err .lm-home-check-state {
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+}
+
+.lm-home-check-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+
+.lm-home-check-hint {
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--accent-gold-ink);
+  white-space: normal;
+  word-break: break-word;
+  user-select: text;
+}
+
+.lm-home-check.is-err .lm-home-check-hint {
+  color: var(--danger-ink);
+}
+
+.lm-home-checks-skeleton {
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.lm-home-check-skel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+}
+
+.lm-home-skel-dot {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-surface-variant);
+  animation: lm-breathe 1.6s ease-in-out infinite;
+}
+
+.lm-home-skel-lines {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lm-home-skel-line {
+  width: 42%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-surface-variant);
+  animation: lm-breathe 1.6s ease-in-out infinite;
+}
+
+.lm-home-skel-line.is-short {
+  width: 24%;
+  animation-delay: 160ms;
+}
+
+.lm-home-health-note {
+  margin: 4px 2px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.lm-home-health-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+.lm-home-health-foot-note {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--text-tertiary);
+}
+
+.lm-home-recheck {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 150ms var(--ease-out),
+    box-shadow 180ms ease;
+}
+
+.lm-home-recheck:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-softer);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow-card);
+}
+
+.lm-home-recheck:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.lm-home-recheck:disabled {
+  opacity: 0.74;
+  cursor: default;
+}
+
+.lm-home-recheck.is-done {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.lm-home-recheck .ui-spinner {
+  width: 13px;
+  height: 13px;
+}
+
+.lm-home-recheck-icon {
+  transition: transform 260ms var(--ease-out);
+}
+
+.lm-home-recheck:hover:not(:disabled) .lm-home-recheck-icon {
+  transform: rotate(45deg);
+}
+
+.lm-home-recheck.is-done .lm-home-recheck-icon {
+  animation: lm-check-in 320ms var(--ease-spring) both;
+}
+
+/* 窄窗口（约 880×560）：收紧留白，插画仍完整留在右侧 */
+@media (max-width: 940px) {
+  .lm-home-hero {
+    padding: 22px 24px;
+    min-height: 200px;
+  }
+
+  .lm-home-hero-copy {
+    max-width: min(64%, 540px);
+  }
+
+  .lm-home-hero-title {
+    margin-top: 12px;
+  }
+
+  .lm-home-hero-pills {
+    margin-top: 14px;
+  }
+
+  .lm-home-tile {
+    padding: 13px 14px;
+  }
+}

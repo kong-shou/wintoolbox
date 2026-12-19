@@ -166,3 +166,180 @@
   font-size: 11px;
   color: var(--text-tertiary);
 }
+
+/* 晨露工坊（leafy-mist）限定：圆角按钮、弹层与搜索框统一叶片语言 */
+html[data-skin="leafy-mist"] .wpx-row {
+  gap: 8px;
+}
+
+html[data-skin="leafy-mist"] .wpx-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg-card);
+  color: var(--accent-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease,
+    transform 140ms var(--ease-out), box-shadow 180ms ease;
+}
+
+html[data-skin="leafy-mist"] .wpx-toggle:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-softer);
+  color: var(--accent-ink);
+  transform: translateY(-1px);
+}
+
+html[data-skin="leafy-mist"] .wpx-toggle:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+html[data-skin="leafy-mist"] .wpx-toggle[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+html[data-skin="leafy-mist"] .wpx-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+html[data-skin="leafy-mist"] .wpx-toggle:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+html[data-skin="leafy-mist"] .wpx-panel {
+  top: calc(100% + 8px);
+  width: min(340px, 100%);
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px;
+  gap: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-pop);
+  animation: lm-wpx-panel-in 200ms var(--ease-out) both;
+}
+
+@keyframes lm-wpx-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+html[data-skin="leafy-mist"] .wpx-head {
+  gap: 8px;
+}
+
+html[data-skin="leafy-mist"] .wpx-search {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 12px;
+  transition: border-color 160ms ease, box-shadow 180ms ease, background-color 160ms ease;
+}
+
+html[data-skin="leafy-mist"] .wpx-search:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--bg-card);
+  box-shadow: var(--focus-ring);
+}
+
+html[data-skin="leafy-mist"] .wpx-refresh {
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 550;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease,
+    transform 140ms var(--ease-out);
+}
+
+html[data-skin="leafy-mist"] .wpx-refresh:hover {
+  border-color: var(--accent);
+  background: var(--accent-softer);
+  color: var(--accent-ink);
+}
+
+html[data-skin="leafy-mist"] .wpx-refresh:active {
+  transform: scale(0.97);
+}
+
+html[data-skin="leafy-mist"] .wpx-refresh:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+html[data-skin="leafy-mist"] .wpx-list {
+  max-height: 240px;
+  padding-right: 2px;
+}
+
+html[data-skin="leafy-mist"] .wpx-item {
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 12px;
+  transition: background-color 140ms ease;
+}
+
+html[data-skin="leafy-mist"] .wpx-item:hover {
+  background: var(--accent-softer);
+}
+
+html[data-skin="leafy-mist"] .wpx-item:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+html[data-skin="leafy-mist"] .wpx-proc {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+
+html[data-skin="leafy-mist"] .wpx-empty {
+  padding: 10px 9px;
+  color: var(--text-tertiary);
+  font-size: 11.5px;
+}
+
+html[data-skin="leafy-mist"] .wpx-err {
+  margin: 0;
+  padding: 6px 9px;
+  border: 1px solid color-mix(in srgb, var(--danger) 28%, transparent);
+  border-radius: 10px;
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+  font-size: 11.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+html[data-skin="leafy-mist"] .wpx-foot {
+  padding: 2px 9px 0;
+  color: var(--text-tertiary);
+  font-size: 10.5px;
+}

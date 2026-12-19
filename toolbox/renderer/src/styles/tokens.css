@@ -1,9 +1,19 @@
-/* 设计令牌。浅色为默认，深色通过 data-theme="dark" 覆盖（跟随系统时由 JS 设置）。 */
+/* 设计令牌。
+ *
+ * 双轴主题：
+ *   - 皮肤轴 data-skin：classic（默认，原样保留） | leafy-mist（晨露工坊）
+ *   - 明暗轴 data-theme：light | dark（system 由 JS 解析后落到 data-theme）
+ *
+ * classic 的色值、圆角、密度保持原样；所有 leafy-mist 视觉覆盖都收敛在
+ * html[data-skin="leafy-mist"] 作用域内，避免默认主题被“顺手”改掉。
+ */
 
 :root {
   --radius-window: 12px;
   --radius-card: 8px;
   --radius-control: 6px;
+  --radius-pop: 10px;
+  --radius-pill: 999px;
 
   --titlebar-h: 44px;
   --sidebar-w: 216px;
@@ -33,6 +43,34 @@
   --warning: #9d5d00;
 
   --shadow-window: 0 8px 32px rgba(0, 0, 0, 0.18);
+
+  /* 共享组件的兼容别名：classic 下跟随原本的强调色与中性面 */
+  --accent-ink: var(--accent);
+  --accent-solid: var(--accent);
+  --accent-solid-hover: var(--accent-hover);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-softer: color-mix(in srgb, var(--accent) 7%, transparent);
+  --accent-gold: var(--warning);
+  --accent-gold-soft: rgba(157, 93, 0, 0.1);
+  --accent-gold-ink: var(--warning);
+  --bg-elevated: var(--bg-card);
+  --danger-ink: var(--danger);
+  --warning-ink: var(--warning);
+  --info-ink: var(--accent);
+  --shadow-card: none;
+  --shadow-card-hover: none;
+  --shadow-float: 0 10px 28px rgba(0, 0, 0, 0.16);
+  --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.24);
+  --focus-ring: 0 0 0 2px var(--bg-active);
+  --scrollbar: var(--border-strong);
+
+  /* 动效曲线：克制、可中断，不依赖动画库 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur-base: 210ms;
+  --dur-slow: 360ms;
 }
 
 [data-theme="dark"] {
@@ -60,4 +98,187 @@
   --warning: #fbbf24;
 
   --shadow-window: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --shadow-pop: 0 18px 44px rgba(0, 0, 0, 0.5);
+}
+
+/* ──────────────────────────────────────────────────────────────
+ * leafy-mist · 晨露叶雾（浅色）
+ * 官方色卡：背景 #EEF8F2 / 卡片 #FAFDFB / 次容器 #E1F0E7 / 描边 #CFE5D8
+ * 主色 #289B6C（填充与装饰）/ 暖金 #D4A244 / 柔珊瑚 #D96868
+ * ────────────────────────────────────────────────────────────── */
+html[data-skin="leafy-mist"] {
+  color-scheme: light;
+
+  --radius-window: 20px;
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --radius-pop: 20px;
+  --titlebar-h: 58px;
+  --sidebar-w: 196px;
+
+  /* 主色：--accent 用于图标/描边/装饰；文字与实心按钮用压深版本保证 AA */
+  --accent: #289b6c;
+  --accent-hover: #1f8560;
+  --accent-fg: #ffffff;
+  --accent-ink: #176a4c;
+  --accent-solid: #1b7652;
+  --accent-solid-hover: #176a4a;
+  --accent-soft: #ddf2e7;
+  --accent-softer: #eaf7f0;
+  --accent-glow: rgba(40, 155, 108, 0.2);
+
+  --accent-gold: #d4a244;
+  --accent-gold-soft: #fbf1d9;
+  --accent-gold-ink: #7e5a16;
+  --accent-gold-border: rgba(212, 162, 68, 0.46);
+
+  --bg-app: #eef8f2;
+  --bg-sidebar: #fafdfb;
+  --bg-card: #fafdfb;
+  --bg-elevated: #ffffff;
+  --bg-surface-variant: #e1f0e7;
+  --bg-surface: #fafdfb;
+  --bg-card-floating: rgba(250, 253, 251, 0.84);
+  --bg-hover: rgba(40, 155, 108, 0.075);
+  --bg-active: rgba(40, 155, 108, 0.12);
+  --bg-input: #f2f9f5;
+
+  --text-primary: #1a2b23;
+  --text-secondary: #526e60;
+  --text-tertiary: #566f61;
+
+  --border: #cfe5d8;
+  --border-strong: #b3d4c2;
+
+  --danger: #d96868;
+  --danger-ink: #a84343;
+  --danger-soft: #fce8e8;
+  --success: #1f7d58;
+  --success-ink: #176a4c;
+  --warning: #d4a244;
+  --warning-ink: #7e5a16;
+  --warning-soft: #fbf1d9;
+  --info: #4b8db3;
+  --info-ink: #2e617f;
+  --info-soft: #e6f1f8;
+
+  --mint: #ddf2e7;
+  --mist-blue: #dceaf4;
+  --mist-blue-ink: #2f6687;
+  --peach: #fbefd8;
+
+  /* 翡翠主状态卡：左深右浅，亮绿只做光晕，保证浅字对比度 */
+  --hero-from: #1f7d58;
+  --hero-to: #125a43;
+  --hero-glow: #55bd94;
+  --hero-ink: #f7fffb;
+  --hero-ink-soft: rgba(240, 255, 248, 0.96);
+  --hero-pill-bg: rgba(12, 66, 48, 0.4);
+  --hero-pill-border: rgba(255, 255, 255, 0.28);
+  --hero-dot: #f3d486;
+  --hero-shadow: 0 18px 36px -18px rgba(18, 94, 68, 0.55);
+  --switch-track-on: #155c45;
+  --switch-knob-on: #f0d58f;
+
+  --shadow-window: 0 18px 48px rgba(24, 65, 48, 0.16);
+  --shadow-card: 0 1px 2px rgba(24, 65, 48, 0.03), 0 10px 24px -18px rgba(24, 65, 48, 0.22);
+  --shadow-card-hover: 0 4px 12px rgba(24, 65, 48, 0.06), 0 18px 32px -20px rgba(24, 65, 48, 0.28);
+  --shadow-float: 0 18px 40px -14px rgba(22, 72, 52, 0.2), 0 2px 6px rgba(22, 72, 52, 0.05);
+  --shadow-pop: 0 22px 52px -14px rgba(18, 56, 41, 0.28), 0 4px 14px rgba(18, 56, 41, 0.1);
+  --focus-ring: 0 0 0 3px rgba(40, 155, 108, 0.22);
+  --scrollbar: #b7d8c6;
+  --btn-shadow: 0 8px 18px -10px rgba(24, 101, 74, 0.6);
+}
+
+/* leafy-mist · 月夜叶雾（深色）
+ * 背景 #14221C / 卡片 #1C2F27 / 次容器 #243B31 / 描边 #314E41
+ * 主色 #74D6AA（仅亮部与图标；大面积主卡压深到深翡翠）
+ */
+html[data-skin="leafy-mist"][data-theme="dark"] {
+  color-scheme: dark;
+
+  --accent: #74d6aa;
+  --accent-hover: #8fe3be;
+  --accent-fg: #10231b;
+  --accent-ink: #8adfba;
+  --accent-solid: #74d6aa;
+  --accent-solid-hover: #8be4be;
+  --accent-soft: rgba(116, 214, 170, 0.14);
+  --accent-softer: rgba(116, 214, 170, 0.08);
+  --accent-glow: rgba(116, 214, 170, 0.2);
+
+  --accent-gold: #eac975;
+  --accent-gold-soft: rgba(234, 201, 117, 0.14);
+  --accent-gold-ink: #f0d58f;
+  --accent-gold-border: rgba(234, 201, 117, 0.36);
+
+  --bg-app: #14221c;
+  --bg-sidebar: #1c2f27;
+  --bg-card: #1c2f27;
+  --bg-elevated: #223a30;
+  --bg-surface-variant: #243b31;
+  --bg-surface: #1c2f27;
+  --bg-card-floating: rgba(28, 47, 39, 0.84);
+  --bg-hover: rgba(116, 214, 170, 0.085);
+  --bg-active: rgba(116, 214, 170, 0.14);
+  --bg-input: #182920;
+
+  --text-primary: #e4f2eb;
+  --text-secondary: #96b5a5;
+  --text-tertiary: #8aa99a;
+
+  --border: #314e41;
+  --border-strong: #426556;
+
+  --danger: #f29999;
+  --danger-ink: #f6b0b0;
+  --danger-soft: rgba(242, 153, 153, 0.12);
+  --success: #74d6aa;
+  --success-ink: #8adfba;
+  --warning: #eac975;
+  --warning-ink: #f0d58f;
+  --warning-soft: rgba(234, 201, 117, 0.12);
+  --info: #8fc4e2;
+  --info-ink: #a5d3ec;
+  --info-soft: rgba(143, 196, 226, 0.12);
+
+  --mint: #243b31;
+  --mist-blue: #203744;
+  --mist-blue-ink: #a5d3ec;
+  --peach: #3a3122;
+
+  --hero-from: #2a5b48;
+  --hero-to: #1b3b30;
+  --hero-glow: #4b8f77;
+  --hero-ink: #f0fbf5;
+  --hero-ink-soft: rgba(230, 247, 238, 0.94);
+  --hero-pill-bg: rgba(8, 28, 22, 0.36);
+  --hero-pill-border: rgba(255, 255, 255, 0.2);
+  --hero-dot: #eac975;
+  --hero-shadow: 0 18px 38px -18px rgba(0, 0, 0, 0.55);
+  --switch-track-on: #245b47;
+  --switch-knob-on: #f0d58f;
+
+  --shadow-window: 0 18px 50px rgba(0, 0, 0, 0.46);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.2), 0 12px 24px -18px rgba(0, 0, 0, 0.55);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.25), 0 18px 32px -18px rgba(0, 0, 0, 0.6);
+  --shadow-float: 0 18px 40px -14px rgba(0, 0, 0, 0.52), 0 2px 6px rgba(0, 0, 0, 0.28);
+  --shadow-pop: 0 22px 55px -14px rgba(0, 0, 0, 0.65), 0 4px 14px rgba(0, 0, 0, 0.35);
+  --focus-ring: 0 0 0 3px rgba(116, 214, 170, 0.2);
+  --scrollbar: #3a5c4c;
+  --btn-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.55);
+}
+
+/* 壁纸叠加时的雾面派生值（data-bg="on"）。侧栏/卡片半透明，让壁纸透出来。 */
+html[data-bg="on"][data-skin="leafy-mist"] {
+  --bg-surface: rgba(238, 248, 242, 0.78);
+  --bg-card-floating: rgba(250, 253, 251, 0.84);
+  --bg-sidebar: rgba(238, 248, 242, 0.78);
+}
+
+html[data-bg="on"][data-skin="leafy-mist"][data-theme="dark"] {
+  --bg-surface: rgba(20, 34, 28, 0.78);
+  --bg-card-floating: rgba(28, 47, 39, 0.84);
+  --bg-sidebar: rgba(20, 34, 28, 0.78);
 }

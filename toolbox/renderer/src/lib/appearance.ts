@@ -16,11 +16,12 @@
 import { convertFileSrc, isTauri } from "@tauri-apps/api/core";
 import { applyAccent, resolveTheme } from "@/lib/accent";
 import type { ResolvedTheme } from "@/lib/accent";
-import type { AppSettings, BackgroundFill } from "@/lib/ipc";
+import type { AppSettings, BackgroundFill, SkinName } from "@/lib/ipc";
 
 /** 与后端 `AppSettings::default()` 一致：IPC 尚未返回时界面就长这样。 */
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: "system",
+  skin: "classic",
   accent: "blue",
   closeToTray: true,
   startMinimized: false,
@@ -40,6 +41,11 @@ export const BACKGROUND_MAX = {
 
 const MIRROR_KEY = "wintoolbox.settings.v1";
 
+/** 把任何来源的皮肤值收敛到两个已知枚举，未知值退回 classic。 */
+export function normalizeSkin(raw: unknown): SkinName {
+  return raw === "leafy-mist" ? "leafy-mist" : "classic";
+}
+
 /** 读本地镜像。内容坏了就当没有——外观退回默认，绝不让界面打不开。 */
 export function readSettingsMirror(): AppSettings | null {
   try {
@@ -47,7 +53,9 @@ export function readSettingsMirror(): AppSettings | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<AppSettings> | null;
     if (!parsed || typeof parsed !== "object") return null;
-    return { ...DEFAULT_SETTINGS, ...parsed };
+    const merged = { ...DEFAULT_SETTINGS, ...parsed };
+    merged.skin = normalizeSkin(merged.skin);
+    return merged;
   } catch {
     return null;
   }
@@ -101,6 +109,7 @@ export function backgroundUrl(path: string): string | null {
 export function applyBackground(settings: AppSettings, theme: ResolvedTheme): void {
   const root = document.documentElement;
   const style = root.style;
+  const skin = normalizeSkin(settings.skin);
 
   const fill = FILL_CSS[settings.backgroundFill] ?? FILL_CSS.cover;
   const opacity = clamp(settings.backgroundOpacity, 0, BACKGROUND_MAX.opacity) / 100;
@@ -111,10 +120,16 @@ export function applyBackground(settings: AppSettings, theme: ResolvedTheme): vo
   style.setProperty("--bg-fill-repeat", fill.repeat);
   style.setProperty("--bg-opacity", String(opacity));
   style.setProperty("--bg-blur", `${blur}px`);
-  style.setProperty(
-    "--bg-scrim",
-    theme === "dark" ? `rgba(15, 15, 15, ${mask})` : `rgba(246, 246, 246, ${mask})`
-  );
+  // 遮罩跟随皮肤：经典压中性白/黑；晨露工坊压草木雾奶白 / 松林夜色，避免壁纸发灰。
+  const scrim =
+    skin === "leafy-mist"
+      ? theme === "dark"
+        ? `rgba(20, 34, 28, ${mask})`
+        : `rgba(238, 248, 242, ${mask})`
+      : theme === "dark"
+        ? `rgba(15, 15, 15, ${mask})`
+        : `rgba(246, 246, 246, ${mask})`;
+  style.setProperty("--bg-scrim", scrim);
 
   const url = backgroundUrl(settings.backgroundImage);
   if (!url) {
@@ -129,10 +144,14 @@ export function applyBackground(settings: AppSettings, theme: ResolvedTheme): vo
 
 /** 主题 + 强调色 + 背景一起套。主题必须先定，遮罩颜色跟着它走。 */
 export function applyAppearance(settings: AppSettings): void {
+  const root = document.documentElement;
+  const skin = normalizeSkin(settings.skin);
   const resolved = resolveTheme(settings.theme);
-  document.documentElement.dataset.theme = resolved;
-  applyAccent(settings.accent, resolved);
-  applyBackground(settings, resolved);
+  // 三个轴始终一起写。data-skin 先于主题/底色落盘，CSS 令牌才能在同一帧匹配到。
+  root.dataset.skin = skin;
+  root.dataset.theme = resolved;
+  applyAccent(settings.accent, resolved, skin);
+  applyBackground({ ...settings, skin }, resolved);
 }
 
 /**

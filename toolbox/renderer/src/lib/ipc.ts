@@ -370,12 +370,16 @@ export const LEVEL_TEXT: Record<LogLevelName, string> = {
 
 export type ThemeMode = "system" | "light" | "dark";
 export type AccentName = "blue" | "teal" | "purple" | "rose" | "green";
+/** 皮肤轴：classic 保留原始外观；leafy-mist 随明暗轴切换晨露叶雾 / 月夜叶雾。 */
+export type SkinName = "classic" | "leafy-mist";
 /** 背景图片填充方式（`toolbox_core::settings::BackgroundFill`）。 */
 export type BackgroundFill = "cover" | "contain" | "tile";
 
 /** 应用级设置（`toolbox_core::settings::AppSettings`）。 */
 export interface AppSettings {
   theme: ThemeMode;
+  /** 皮肤：默认 classic（向后兼容旧配置） */
+  skin: SkinName;
   accent: AccentName;
   /** 关闭按钮收进托盘（默认 true） */
   closeToTray: boolean;

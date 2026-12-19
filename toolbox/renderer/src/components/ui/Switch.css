@@ -1,0 +1,97 @@
+.ui-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 25px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-variant, var(--bg-app));
+  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 240ms ease;
+}
+
+.ui-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 360ms var(--ease-spring), background-color 220ms ease, box-shadow 220ms ease;
+  will-change: transform;
+}
+
+.ui-switch.is-on {
+  background: var(--switch-track-on, var(--accent-solid, var(--accent)));
+  border-color: transparent;
+  box-shadow: 0 0 0 3px var(--accent-glow, transparent);
+}
+
+.ui-switch.is-on .ui-switch-knob {
+  transform: translate3d(19px, 0, 0);
+  background: var(--switch-knob-on, var(--accent-gold, #ffffff));
+}
+
+.ui-switch:hover:not(:disabled) .ui-switch-knob {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.ui-switch:active:not(:disabled) .ui-switch-knob {
+  width: 20px;
+}
+
+.ui-switch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.ui-switch:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+html[data-skin="leafy-mist"] .ui-switch {
+  background: var(--bg-surface-variant);
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px rgba(26, 43, 35, 0.08);
+}
+
+html[data-skin="leafy-mist"] .ui-switch-knob {
+  /* 浅色关态：白圆钮在浅雾轨道上只有 1.18，改用次要字色（4.74） */
+  background: var(--text-secondary);
+  box-shadow: 0 2px 5px rgba(24, 65, 48, 0.22);
+}
+
+html[data-skin="leafy-mist"] .ui-switch.is-on {
+  background: var(--switch-track-on);
+  box-shadow: 0 0 0 3px var(--accent-glow), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* 开关圆钮用暖金点缀，和四叶草花心呼应 */
+html[data-skin="leafy-mist"] .ui-switch.is-on .ui-switch-knob {
+  background: var(--switch-knob-on);
+  box-shadow: 0 2px 6px rgba(24, 65, 48, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"] .ui-switch {
+  background: var(--bg-surface-variant);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"] .ui-switch-knob {
+  background: #b9d3c5;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"] .ui-switch.is-on {
+  background: var(--switch-track-on);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"] .ui-switch.is-on .ui-switch-knob {
+  background: var(--switch-knob-on);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}

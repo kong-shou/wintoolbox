@@ -4,6 +4,7 @@ import App from "./App";
 import { bootstrapAppearance } from "./lib/appearance";
 import "./styles/tokens.css";
 import "./styles/global.css";
+import "./styles/motion.css";
 
 /**
  * 外观必须在 React 挂载**之前**套好：主题、强调色、背景图都在 CSS 变量上，

@@ -62,10 +62,22 @@ pub const BACKGROUND_OPACITY_MAX: u32 = 100;
 pub const BACKGROUND_BLUR_MAX: u32 = 40;
 pub const BACKGROUND_MASK_MAX: u32 = 60;
 
+/// 皮肤轴。`classic` 保持原有外观，`leafy-mist` 由前端随明暗模式切换
+/// 晨露叶雾 / 月夜叶雾。Rust 只持久化名字，颜色和动效全部在前端。
+pub const SKIN_CLASSIC: &str = "classic";
+pub const SKIN_LEAFY_MIST: &str = "leafy-mist";
+
+fn default_skin() -> String {
+    SKIN_CLASSIC.to_string()
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct AppSettings {
     pub theme: Theme,
+    /// 皮肤（`classic` / `leafy-mist`）。旧配置没有这个字段时取 classic。
+    #[serde(default = "default_skin")]
+    pub skin: String,
     pub accent: Accent,
     /// 关闭按钮最小化到托盘（而不是退出）。交接文档的默认行为。
     pub close_to_tray: bool,
@@ -106,6 +118,12 @@ impl AppSettings {
     /// 越界值不该让整份文件报废（`u32` 能装下 500，但 CSS `opacity: 500%` 是错的），
     /// 也不该让一个 `300` 把主题一起退回默认。
     pub fn normalize(mut self) -> Self {
+        // 只认两个已知皮肤；手改出的未知值退回经典，不让整份设置作废。
+        let skin = self.skin.trim().to_ascii_lowercase();
+        self.skin = match skin.as_str() {
+            SKIN_LEAFY_MIST => SKIN_LEAFY_MIST.to_string(),
+            _ => SKIN_CLASSIC.to_string(),
+        };
         self.background_image = self.background_image.trim().to_string();
         self.background_opacity = self.background_opacity.min(BACKGROUND_OPACITY_MAX);
         self.background_blur = self.background_blur.min(BACKGROUND_BLUR_MAX);
@@ -123,6 +141,7 @@ impl Default for AppSettings {
     fn default() -> Self {
         Self {
             theme: Theme::System,
+            skin: default_skin(),
             accent: Accent::Blue,
             close_to_tray: true,
             start_minimized: false,
@@ -209,7 +228,12 @@ impl SettingsStore {
 
         logging::info(
             "app",
-            format!("设置已保存（主题 {}，强调色 {}）", theme_name(settings.theme), accent_name(settings.accent)),
+            format!(
+                "设置已保存（皮肤 {}，主题 {}，强调色 {}）",
+                skin_name(&settings.skin),
+                theme_name(settings.theme),
+                accent_name(settings.accent)
+            ),
         );
         Ok(())
     }
@@ -237,6 +261,13 @@ fn accent_name(a: Accent) -> &'static str {
         Accent::Purple => "紫",
         Accent::Rose => "玫红",
         Accent::Green => "绿",
+    }
+}
+
+fn skin_name(s: &str) -> &'static str {
+    match s {
+        SKIN_LEAFY_MIST => "晨露工坊",
+        _ => "经典",
     }
 }
 
@@ -273,6 +304,7 @@ mod tests {
     fn defaults_are_system_and_blue() {
         let s = AppSettings::default();
         assert_eq!(s.theme, Theme::System);
+        assert_eq!(s.skin, SKIN_CLASSIC);
         assert_eq!(s.accent, Accent::Blue);
         // 交接文档定下的默认行为：关闭按钮收进托盘，启动时正常显示
         assert!(s.close_to_tray);
@@ -350,6 +382,32 @@ mod tests {
         assert_eq!(s.background_fill, BackgroundFill::Cover);
         assert_eq!(s.background_opacity, 100);
         assert_eq!(s.background_mask, 20);
+        assert_eq!(s.skin, SKIN_CLASSIC, "旧配置没有 skin 字段时应保持经典外观");
+    }
+
+    #[test]
+    fn leafy_skin_roundtrip_and_shape() {
+        let store = store("settings-skin-roundtrip");
+        let v = AppSettings {
+            skin: SKIN_LEAFY_MIST.to_string(),
+            theme: Theme::Dark,
+            ..Default::default()
+        };
+        store.save(&v).unwrap();
+        assert_eq!(store.load(), v);
+        let json = serde_json::to_value(AppSettings::default()).unwrap();
+        assert_eq!(json["skin"], "classic", "跨 IPC 字段名必须是 skin");
+        assert!(json.get("skin").is_some());
+    }
+
+    #[test]
+    fn unknown_skin_falls_back_to_classic() {
+        let store = store("settings-skin-unknown");
+        std::fs::create_dir_all(store.path().parent().unwrap()).unwrap();
+        std::fs::write(store.path(), br#"{"theme":"dark","skin":"solarized"}"#).unwrap();
+        let s = store.load();
+        assert_eq!(s.theme, Theme::Dark, "未知皮肤不该把主题一起丢掉");
+        assert_eq!(s.skin, SKIN_CLASSIC);
     }
 
     /// 手改出来的越界值夹回区间，不能让整份设置退回默认（那会连主题一起丢）。

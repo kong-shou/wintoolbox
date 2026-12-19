@@ -1,0 +1,23 @@
+.ui-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 320ms var(--ease-out), opacity 240ms ease;
+}
+
+.ui-collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.ui-collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s linear 320ms;
+}
+
+.ui-collapse.is-open .ui-collapse-inner {
+  visibility: visible;
+  transition-delay: 0s;
+}

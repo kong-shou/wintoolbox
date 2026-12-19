@@ -1,0 +1,117 @@
+.ui-seg {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-variant, var(--bg-app));
+  border: 1px solid var(--border);
+  isolation: isolate;
+  max-width: 100%;
+}
+
+.ui-seg-thumb {
+  position: absolute;
+  z-index: 0;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / var(--seg-count));
+  border-radius: var(--radius-pill);
+  background: var(--accent-solid, var(--accent));
+  box-shadow: 0 4px 12px -6px rgba(24, 101, 74, 0.55);
+  transform: translate3d(calc(var(--seg-index) * 100%), 0, 0);
+  transition: transform 380ms var(--ease-spring), background-color 200ms ease;
+  will-change: transform;
+}
+
+.ui-seg-item {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 180ms ease, transform 160ms var(--ease-out);
+}
+
+.ui-seg.is-sm .ui-seg-item {
+  height: 26px;
+  padding: 0 11px;
+  font-size: 11.5px;
+}
+
+.ui-seg-item:hover:not(:disabled) {
+  color: var(--text-primary);
+}
+
+.ui-seg-item:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.ui-seg-item.is-active {
+  color: var(--accent-fg);
+}
+
+.ui-seg-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+
+.ui-seg-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ui-seg.is-disabled {
+  opacity: 0.55;
+}
+
+.ui-seg-item:disabled {
+  cursor: default;
+}
+
+/* 晨露工坊：白色/浅色滑块浮在雾面轨道上，选中态用深翠文字，更接近参考的轻盈感 */
+html[data-skin="leafy-mist"] .ui-seg {
+  background: var(--bg-surface-variant);
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px rgba(40, 155, 108, 0.05);
+}
+
+html[data-skin="leafy-mist"] .ui-seg-thumb {
+  background: var(--bg-elevated);
+  box-shadow: 0 4px 12px -8px rgba(22, 72, 52, 0.4), 0 0 0 1px rgba(40, 155, 108, 0.08);
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"] .ui-seg-thumb {
+  background: var(--bg-surface-variant);
+  box-shadow: 0 4px 12px -8px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(116, 214, 170, 0.14);
+}
+
+html[data-skin="leafy-mist"] .ui-seg-item {
+  color: var(--text-secondary);
+}
+
+html[data-skin="leafy-mist"] .ui-seg-item.is-active {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+/* 绿色分段（如日志级别/主题选择）用实心翠绿滑块 */
+html[data-skin="leafy-mist"] .ui-seg.is-emerald .ui-seg-thumb {
+  background: var(--accent-solid);
+}
+
+html[data-skin="leafy-mist"] .ui-seg.is-emerald .ui-seg-item.is-active {
+  color: var(--accent-fg);
+}

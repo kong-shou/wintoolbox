@@ -1,0 +1,67 @@
+.ui-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 26px 20px 30px;
+  color: var(--text-secondary);
+}
+
+.ui-empty-art {
+  width: 180px;
+  max-width: 70%;
+  height: auto;
+  margin-bottom: 6px;
+  animation: lm-float 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ui-empty.is-compact {
+  padding: 14px 16px 18px;
+}
+
+.ui-empty.is-compact .ui-empty-art {
+  width: 124px;
+  margin-bottom: 2px;
+}
+
+.ui-empty-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.005em;
+}
+
+.ui-empty-hint {
+  margin: 5px 0 0;
+  max-width: 340px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.ui-empty-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  height: 34px;
+  padding: 0 15px;
+  border-radius: 12px;
+  background: var(--accent-solid, var(--accent));
+  color: var(--accent-fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: var(--btn-shadow, none);
+  transition: background-color 160ms ease, transform 160ms var(--ease-spring), box-shadow 180ms ease;
+}
+
+.ui-empty-action:hover {
+  background: var(--accent-solid-hover, var(--accent-hover));
+  transform: translateY(-1px);
+}
+
+.ui-empty-action:active {
+  transform: scale(0.97);
+}

@@ -278,3 +278,1259 @@
 .sc-switch.is-on .sc-switch-knob {
   transform: translateX(20px);
 }
+
+/* ══════════════════════════════════════════════════════════════
+ * 晨露工坊 · 计划页（leafy-mist）
+ * 仅作用于新的 lm-sc-* 结构；以上经典 .sc-* 规则保持原样。
+ * 颜色全部取自 tokens.css；圆角/阴影/动效曲线沿用主题令牌。
+ * ══════════════════════════════════════════════════════════════ */
+
+.lm-sc {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 4px;
+}
+
+/* ── 顶部摘要与新建按钮 ── */
+.lm-sc-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  min-width: 0;
+  padding: 10px 12px;
+  background: linear-gradient(
+    120deg,
+    var(--bg-card) 30%,
+    color-mix(in srgb, var(--accent-softer) 60%, var(--bg-card)) 100%
+  );
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  animation: lm-sc-rise-in 230ms var(--ease-out) backwards;
+}
+
+.lm-sc-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lm-sc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: var(--bg-surface-variant);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.lm-sc-pill svg {
+  flex: 0 0 auto;
+}
+
+.lm-sc-num {
+  display: inline-block;
+  margin-left: 1px;
+  font-size: 13px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  animation: lm-badge-pop 260ms var(--ease-spring) backwards;
+}
+
+.lm-sc-pill.is-total {
+  background: var(--accent-softer);
+  border-color: var(--border);
+  color: var(--accent-ink);
+}
+
+.lm-sc-pill.is-total svg,
+.lm-sc-pill.is-total .lm-sc-num {
+  color: var(--accent-ink);
+}
+
+.lm-sc-pill.is-on .lm-sc-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.lm-sc-pill.is-on .lm-sc-num {
+  color: var(--accent-ink);
+}
+
+.lm-sc-pill.is-danger {
+  background: var(--accent-gold-soft);
+  border-color: var(--accent-gold-border);
+  color: var(--accent-gold-ink);
+}
+
+.lm-sc-pill.is-danger svg,
+.lm-sc-pill.is-danger .lm-sc-num {
+  color: var(--accent-gold-ink);
+}
+
+.lm-sc-pill.is-danger.is-clear {
+  background: var(--bg-surface-variant);
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
+.lm-sc-pill.is-danger.is-clear svg,
+.lm-sc-pill.is-danger.is-clear .lm-sc-num {
+  color: var(--text-secondary);
+}
+
+.lm-sc-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  height: 34px;
+  padding: 0 15px 0 12px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-solid);
+  color: var(--accent-fg);
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: var(--btn-shadow);
+  transition:
+    background-color 160ms ease,
+    transform 180ms var(--ease-spring),
+    box-shadow 180ms ease,
+    opacity 160ms ease;
+}
+
+.lm-sc-primary:hover:not(:disabled) {
+  background: var(--accent-solid-hover);
+  transform: translateY(-1px);
+}
+
+.lm-sc-primary:active:not(:disabled) {
+  transform: scale(0.97);
+  transition-duration: 100ms;
+}
+
+.lm-sc-primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+  box-shadow: none;
+}
+
+.lm-sc-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding: 0 4px;
+  color: var(--text-tertiary);
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.lm-sc-hint svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--accent-ink);
+}
+
+.lm-sc-hint.is-warn {
+  color: var(--warning-ink);
+}
+
+.lm-sc-hint.is-warn svg {
+  color: var(--warning-ink);
+}
+
+/* ── 顶部错误条 / 结果条 ── */
+.lm-sc-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 9px 10px 9px 11px;
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  font-size: 12px;
+  line-height: 1.55;
+  animation: lm-sc-rise-in 220ms var(--ease-out) backwards;
+}
+
+.lm-sc-alert.is-error {
+  background: var(--danger-soft);
+  border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+  color: var(--danger-ink);
+}
+
+.lm-sc-alert.is-note {
+  background: var(--accent-softer);
+  border-color: var(--border);
+  color: var(--accent-ink);
+}
+
+.lm-sc-alert-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.lm-sc-alert-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.lm-sc-alert-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  color: inherit;
+  transition: background-color 150ms ease, transform 140ms var(--ease-spring);
+}
+
+.lm-sc-alert-close:hover {
+  background: var(--bg-hover);
+}
+
+.lm-sc-alert-close:active {
+  transform: scale(0.9);
+}
+
+/* ── 任务列表与卡片 ── */
+.lm-sc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lm-sc-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 14px;
+  min-width: 0;
+  padding: 13px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 220ms var(--ease-spring),
+    box-shadow 220ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+  animation: lm-sc-card-in 230ms var(--ease-out) backwards;
+  animation-delay: calc(var(--lm-i, 0) * 20ms);
+}
+
+.lm-sc-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+  z-index: 1;
+}
+
+.lm-sc-card:active {
+  transform: translateY(0) scale(0.985);
+  transition-duration: 140ms;
+}
+
+.lm-sc-card.is-editing {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  box-shadow: var(--shadow-card-hover);
+}
+
+.lm-sc-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg, var(--accent-soft), var(--accent-softer));
+  color: var(--accent-ink);
+  transition:
+    transform 260ms var(--ease-spring),
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.lm-sc-card:hover .lm-sc-icon {
+  transform: scale(1.04) rotate(-2deg);
+}
+
+.lm-sc-card.is-danger .lm-sc-icon {
+  background: linear-gradient(145deg, var(--accent-gold-soft), var(--warning-soft));
+  border-color: var(--accent-gold-border);
+  color: var(--accent-gold-ink);
+}
+
+.lm-sc-card.is-off .lm-sc-icon {
+  background: var(--bg-surface-variant);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.lm-sc-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lm-sc-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 7px;
+  min-width: 0;
+}
+
+.lm-sc-name {
+  margin: 0;
+  min-width: 0;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.lm-sc-card.is-off .lm-sc-name {
+  color: var(--text-secondary);
+}
+
+.lm-sc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.lm-sc-badge.is-danger {
+  background: var(--accent-gold-soft);
+  border-color: var(--accent-gold-border);
+  color: var(--accent-gold-ink);
+}
+
+.lm-sc-badge.is-off {
+  background: var(--bg-surface-variant);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.lm-sc-facts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+  min-width: 0;
+}
+
+.lm-sc-fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.lm-sc-fact svg {
+  flex: 0 0 auto;
+}
+
+.lm-sc-fact.is-trigger {
+  background: var(--bg-input);
+  color: var(--text-primary);
+}
+
+.lm-sc-fact.is-trigger svg {
+  color: var(--accent-ink);
+}
+
+.lm-sc-fact.is-next {
+  background: var(--accent-softer);
+  color: var(--accent-ink);
+}
+
+.lm-sc-fact.is-next svg {
+  color: var(--accent-ink);
+}
+
+.lm-sc-fact.is-next.is-off {
+  background: var(--bg-surface-variant);
+  color: var(--text-secondary);
+}
+
+.lm-sc-fact.is-next.is-off svg {
+  color: var(--text-secondary);
+}
+
+.lm-sc-card.is-off .lm-sc-fact.is-trigger {
+  background: var(--bg-surface-variant);
+  color: var(--text-secondary);
+}
+
+.lm-sc-card.is-off .lm-sc-fact.is-trigger svg {
+  color: var(--text-secondary);
+}
+
+.lm-sc-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 5px;
+  margin: 0;
+  min-width: 0;
+  color: var(--text-tertiary);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.lm-sc-code {
+  display: inline-block;
+  max-width: 100%;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--bg-surface-variant);
+  color: var(--text-secondary);
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 10.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.lm-sc-sep {
+  color: var(--text-tertiary);
+}
+
+.lm-sc-meta-unit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.lm-sc-meta-unit .lm-sc-code {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.lm-sc-source {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lm-sc-history {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 6px;
+  margin: 0;
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.lm-sc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  max-width: 100%;
+  font-weight: 600;
+}
+
+.lm-sc-status svg {
+  flex: 0 0 auto;
+}
+
+.lm-sc-status > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lm-sc-status.is-ok {
+  color: var(--success-ink);
+}
+
+.lm-sc-status.is-fail {
+  color: var(--danger-ink);
+}
+
+.lm-sc-status.is-plain {
+  color: var(--text-secondary);
+}
+
+.lm-sc-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+  min-width: 0;
+}
+
+.lm-sc-switch-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.lm-sc-switch-spin {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  color: var(--accent-ink);
+}
+
+.lm-sc-switch-spin .ui-spinner {
+  width: 12px;
+  height: 12px;
+  border-width: 1.6px;
+}
+
+.lm-sc-switch-label {
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lm-sc-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.lm-sc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 150ms var(--ease-spring),
+    box-shadow 160ms ease,
+    opacity 150ms ease;
+}
+
+.lm-sc-btn svg {
+  flex: 0 0 auto;
+}
+
+.lm-sc-btn:hover:not(:disabled) {
+  background: var(--bg-surface-variant);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.lm-sc-btn:active:not(:disabled) {
+  transform: scale(0.955);
+  transition-duration: 90ms;
+}
+
+.lm-sc-btn:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+/* 正在执行的那个按钮保持清晰，让 Spinner 与「执行中…」一眼可见 */
+.lm-sc-btn.is-busy:disabled {
+  opacity: 0.82;
+}
+
+.lm-sc-btn.is-run {
+  background: var(--accent-softer);
+  border-color: var(--border);
+  color: var(--accent-ink);
+}
+
+.lm-sc-btn.is-run svg {
+  color: var(--accent-ink);
+}
+
+.lm-sc-btn.is-run:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.lm-sc-btn.is-edit.is-current {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.lm-sc-btn.is-danger {
+  background: transparent;
+  border-color: transparent;
+  color: var(--danger-ink);
+}
+
+.lm-sc-btn.is-danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+}
+
+.lm-sc-btn.is-primary {
+  height: 34px;
+  padding: 0 15px;
+  border-color: transparent;
+  background: var(--accent-solid);
+  color: var(--accent-fg);
+  font-weight: 650;
+  box-shadow: var(--btn-shadow);
+}
+
+.lm-sc-btn.is-primary:hover:not(:disabled) {
+  background: var(--accent-solid-hover);
+  border-color: transparent;
+}
+
+.lm-sc-btn.is-primary:disabled {
+  box-shadow: none;
+}
+
+/* ── 空状态 / 加载中 ── */
+.lm-sc-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 8px 16px 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  animation: lm-sc-rise-in 240ms var(--ease-out) backwards;
+}
+
+.lm-sc-empty .ui-empty {
+  padding-bottom: 14px;
+}
+
+.lm-sc-empty-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.lm-sc-empty-note svg {
+  flex: 0 0 auto;
+  color: var(--accent-ink);
+}
+
+.lm-sc-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 16px;
+  background: var(--bg-card);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-card);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.5;
+  animation: lm-fade-in 220ms ease backwards;
+}
+
+.lm-sc-loading .ui-spinner {
+  color: var(--accent-ink);
+}
+
+/* ── 内联编辑区 ── */
+.lm-sc-editor {
+  position: relative;
+  min-width: 0;
+  padding: 15px 16px 14px;
+  background: linear-gradient(
+    160deg,
+    var(--bg-card) 20%,
+    color-mix(in srgb, var(--accent-softer) 55%, var(--bg-card)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--accent) 48%, var(--border));
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+  animation: lm-sc-editor-in 250ms var(--ease-out) backwards;
+}
+
+.lm-sc-editor::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-gold));
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.lm-sc-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.lm-sc-editor-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.lm-sc-editor-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.lm-sc-editor-text {
+  min-width: 0;
+}
+
+.lm-sc-editor-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.lm-sc-editor-sub {
+  margin: 2px 0 0;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.lm-sc-iconbtn {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  color: var(--text-secondary);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 140ms var(--ease-spring);
+}
+
+.lm-sc-iconbtn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.lm-sc-iconbtn:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+.lm-sc-iconbtn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.lm-sc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.lm-sc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lm-sc-field-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px 12px;
+  min-width: 0;
+}
+
+.lm-sc-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  min-width: 0;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.lm-sc-label-hint {
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.lm-sc-input,
+.lm-sc-textarea {
+  width: 100%;
+  min-width: 0;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12.5px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  transition:
+    border-color 160ms ease,
+    box-shadow 180ms ease,
+    background-color 160ms ease;
+}
+
+.lm-sc-input {
+  height: 36px;
+  padding: 0 11px;
+  line-height: 1.4;
+}
+
+.lm-sc-input::placeholder,
+.lm-sc-textarea::placeholder {
+  color: var(--text-tertiary);
+  opacity: 1;
+}
+
+.lm-sc-input:hover:not(:focus),
+.lm-sc-textarea:hover:not(:focus) {
+  border-color: color-mix(in srgb, var(--border-strong) 55%, var(--text-tertiary));
+}
+
+.lm-sc-input:focus,
+.lm-sc-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--bg-card);
+  box-shadow: var(--focus-ring);
+}
+
+.lm-sc-select-wrap {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.lm-sc-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 30px;
+  cursor: pointer;
+}
+
+.lm-sc-select option {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.lm-sc-select-arrow {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.lm-sc-textarea {
+  min-height: 92px;
+  padding: 8px 11px;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  resize: vertical;
+  tab-size: 2;
+}
+
+.lm-sc-field-hint {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.lm-sc-trigger-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  min-width: 0;
+}
+
+.lm-sc-trigger-row .ui-seg {
+  flex: 0 0 auto;
+}
+
+.lm-sc-timewrap,
+.lm-sc-inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
+}
+
+.lm-sc-input.is-time {
+  flex: 0 0 auto;
+  width: 118px;
+  padding: 0 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lm-sc-input.is-num {
+  flex: 0 0 auto;
+  width: 92px;
+  padding: 0 9px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.lm-sc-dim {
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+/* ── 危险动作授权 ── */
+.lm-sc-danger {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--accent-gold-soft);
+  border: 1px solid var(--accent-gold-border);
+  border-radius: var(--radius-control);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.lm-sc-danger.is-allowed {
+  background: var(--accent-softer);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.lm-sc-check {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.lm-sc-check-input {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lm-sc-check-box {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 6px;
+  border: 1.5px solid var(--accent-gold-ink);
+  background: var(--bg-card);
+  color: var(--accent-fg);
+  transition:
+    background-color 170ms ease,
+    border-color 170ms ease,
+    box-shadow 170ms ease,
+    transform 170ms var(--ease-spring);
+}
+
+.lm-sc-check-box svg {
+  opacity: 0;
+  transform: scale(0.5);
+  transition:
+    opacity 150ms ease,
+    transform 200ms var(--ease-spring);
+}
+
+.lm-sc-check:hover .lm-sc-check-box {
+  transform: scale(1.06);
+}
+
+.lm-sc-check-input:checked + .lm-sc-check-box {
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+}
+
+.lm-sc-check-input:checked + .lm-sc-check-box svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.lm-sc-check-input:focus-visible + .lm-sc-check-box {
+  box-shadow: var(--focus-ring);
+}
+
+.lm-sc-danger-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lm-sc-danger-title {
+  color: var(--accent-gold-ink);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.45;
+  transition: color 200ms ease;
+}
+
+.lm-sc-danger.is-allowed .lm-sc-danger-title {
+  color: var(--accent-ink);
+}
+
+.lm-sc-danger-desc {
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.lm-sc-danger-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin: 0 0 0 27px;
+  color: var(--accent-gold-ink);
+  font-size: 11.5px;
+  font-weight: 550;
+  line-height: 1.5;
+  animation: lm-fade-in 180ms ease backwards;
+}
+
+.lm-sc-danger-note svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.lm-sc-editor-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  min-width: 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+
+.lm-sc-editor-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  flex: 1 1 240px;
+  min-width: 0;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.lm-sc-editor-tip svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--accent-ink);
+}
+
+.lm-sc-editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+/* ── 关键帧（仅动 transform / translate / opacity）── */
+@keyframes lm-sc-card-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes lm-sc-rise-in {
+  from {
+    opacity: 0;
+    translate: 0 7px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes lm-sc-editor-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── 窄窗口：卡片右侧操作落到下一行，避免挤出横向滚动条 ── */
+@media (max-width: 860px) {
+  .lm-sc-card {
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .lm-sc-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+  }
+
+  .lm-sc-side {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    padding-top: 2px;
+  }
+
+  .lm-sc-actions {
+    justify-content: flex-start;
+  }
+
+  .lm-sc-field-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-sc-topbar,
+  .lm-sc-card,
+  .lm-sc-editor,
+  .lm-sc-empty,
+  .lm-sc-alert,
+  .lm-sc-num {
+    animation-delay: 0ms !important;
+  }
+
+  .lm-sc-card:hover,
+  .lm-sc-card:active,
+  .lm-sc-card:hover .lm-sc-icon,
+  .lm-sc-btn:hover:not(:disabled),
+  .lm-sc-btn:active:not(:disabled),
+  .lm-sc-primary:hover:not(:disabled),
+  .lm-sc-primary:active:not(:disabled),
+  .lm-sc-iconbtn:active:not(:disabled),
+  .lm-sc-alert-close:active,
+  .lm-sc-check:hover .lm-sc-check-box {
+    transform: none;
+  }
+}

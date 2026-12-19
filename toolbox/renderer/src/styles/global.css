@@ -51,3 +51,33 @@ button {
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* leafy-mist：更细的滚动条、柔和的选区与清晰的键盘焦点 */
+html[data-skin="leafy-mist"] ::selection {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+html[data-skin="leafy-mist"] ::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+html[data-skin="leafy-mist"] ::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+html[data-skin="leafy-mist"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+  background-clip: content-box;
+}
+
+html[data-skin="leafy-mist"] button:focus-visible,
+html[data-skin="leafy-mist"] a:focus-visible,
+html[data-skin="leafy-mist"] [role="button"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

@@ -1,4 +1,4 @@
-import type { AccentName, ThemeMode } from "@/lib/ipc";
+import type { AccentName, SkinName, ThemeMode } from "@/lib/ipc";
 
 /**
  * 强调色预设。Rust 只存名字（见 `toolbox-core::settings::Accent`），
@@ -25,11 +25,28 @@ export function resolveTheme(mode: ThemeMode): ResolvedTheme {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-/** 把强调色写进 CSS 变量；主题切换后要重新调用（浅/深两套色值不同）。 */
-export function applyAccent(accent: AccentName, resolved: ResolvedTheme): void {
+/**
+ * 把强调色写进 CSS 变量；主题切换后要重新调用（浅/深两套色值不同）。
+ *
+ * leafy-mist 使用专属的「翡翠 × 暖金」配色，不走用户自选强调色。
+ * 因为这里写的是内联自定义属性，会盖过 tokens.css 的皮肤值，所以进入
+ * 晨露工坊时必须先把之前经典主题留下的内联值清掉，让皮肤令牌接管；
+ * 切回 classic 时再由下面的逻辑按用户选择写回。
+ */
+export function applyAccent(
+  accent: AccentName,
+  resolved: ResolvedTheme,
+  skin: SkinName = "classic"
+): void {
+  const style = document.documentElement.style;
+  if (skin === "leafy-mist") {
+    style.removeProperty("--accent");
+    style.removeProperty("--accent-hover");
+    style.removeProperty("--bg-active");
+    return;
+  }
   const preset = ACCENTS[accent] ?? ACCENTS.blue;
   const [base, hover] = resolved === "dark" ? preset.dark : preset.light;
-  const style = document.documentElement.style;
   style.setProperty("--accent", base);
   style.setProperty("--accent-hover", hover);
   // 选中态底色跟着强调色走；color-mix 在 WebView2 155 上可用

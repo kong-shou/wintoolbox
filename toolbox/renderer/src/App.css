@@ -1,9 +1,7 @@
 /* 无边框窗口外壳。
  *
- * 关键点（对应技术方案 R1）：
- *  - html/body 透明 + .app-shell 自带圆角与阴影，系统不再提供任何边框装饰
- *  - 拖动依赖 data-tauri-drag-region，按钮必须自己 stopPropagation
- *  - 拉伸热区不是系统给的，后续用 CSS 边缘层或 startResizeDragging 补
+ * classic 保留原有布局与配色；leafy-mist 的浮岛侧栏、顶栏品牌、
+ * 彩色表面与过渡都收在 html[data-skin="leafy-mist"] 作用域内。
  */
 
 .app-shell {
@@ -14,22 +12,15 @@
   border-radius: var(--radius-window);
   border: 1px solid var(--border);
   overflow: hidden;
-  /* 背景层是绝对定位的子元素，靠它裁剪到圆角内 */
   position: relative;
 }
 
-/* ── 背景层（A5） ──
- *
- * 两层都在 .app-shell 内部、表面之下：
- *   .bg-layer  图片（填充方式/透明度/模糊）
- *   .bg-scrim  遮罩（浅色压白、深色压黑，保证文字对比度）
- *
- * 外壳自己**保留纯色底**：这样「适应/平铺」留边时看到的是应用底色而不是桌面，
- * 透明度调到 0 时也不会出现一块能透到桌面的区域。
+/* ── 背景层 ──
+ * .bg-layer 图片 + .bg-scrim 遮罩，都在 shell 内部、表面之下。
+ * shell 自己保留纯色底：适应/平铺留边和透明度为 0 时不会透到桌面。
  */
 .bg-layer {
   position: absolute;
-  /* 模糊会把边缘往外糊成一圈透明，层比窗口大一圈再让父级裁掉 */
   inset: calc(-1 * var(--bg-blur, 0px) - 2px);
   z-index: 0;
   pointer-events: none;
@@ -49,20 +40,16 @@
   background: var(--bg-scrim, transparent);
 }
 
-/* 表面必须在两层背景之上 */
 .titlebar,
 .app-body {
   position: relative;
   z-index: 1;
 }
 
-/* 开了背景：标题栏/侧栏/卡片改半透明，图片才透得出来。
- * 用 `html[data-bg]` 而不是 `[data-bg]`：后者的特异度与 `:root` / `[data-theme="dark"]`
- * 相同，样式表顺序一变就会被主题令牌盖掉（App.css 在 tokens.css 之前）。 */
+/* 开了背景：标题栏/侧栏改半透明，图片才透得出来。 */
 [data-bg="on"] .titlebar,
 [data-bg="on"] .sidebar {
   background: var(--bg-surface);
-  /* Fluent 的亚克力感；只作用于表面，不碰图片层 */
   backdrop-filter: blur(20px) saturate(1.08);
 }
 
@@ -103,6 +90,10 @@ html[data-bg="on"] {
   letter-spacing: 0.02em;
 }
 
+.brand-kicker {
+  display: none;
+}
+
 .win-controls {
   display: flex;
   gap: 2px;
@@ -115,7 +106,6 @@ html[data-bg="on"] {
   place-items: center;
   border-radius: var(--radius-control);
   color: var(--text-secondary);
-  /* 阻止拖动区域吞掉点击 */
   -webkit-app-region: no-drag;
 }
 
@@ -189,12 +179,29 @@ html[data-bg="on"] {
   background: var(--accent);
 }
 
+/* 图标与角标只在 leafy-mist 显示，classic 保持纯文字导航 */
+.nav-icon,
+.nav-badge {
+  display: none;
+}
+
+.nav-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* ── 内容区 ── */
 .content {
   flex: 1 1 auto;
   min-width: 0;
   overflow: auto;
   padding: 24px 28px;
+}
+
+.page-transition {
+  min-width: 0;
 }
 
 .page-title {
@@ -322,4 +329,500 @@ html[data-bg="on"] {
   margin: 0;
   color: var(--danger);
   font-size: 12px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+ * leafy-mist · 晨露工坊外壳
+ * ══════════════════════════════════════════════════════════════ */
+html[data-skin="leafy-mist"] .app-shell {
+  background:
+    radial-gradient(780px 440px at 88% -10%, rgba(212, 162, 68, 0.09), transparent 66%),
+    radial-gradient(680px 520px at -2% 104%, rgba(40, 155, 108, 0.08), transparent 68%),
+    var(--bg-app);
+  border: 1px solid var(--border);
+  transition: background-color 220ms var(--ease-soft), border-color 220ms var(--ease-soft);
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"] .app-shell {
+  background:
+    radial-gradient(780px 440px at 88% -10%, rgba(234, 201, 117, 0.07), transparent 66%),
+    radial-gradient(680px 520px at -2% 104%, rgba(116, 214, 170, 0.07), transparent 68%),
+    var(--bg-app);
+}
+
+html[data-skin="leafy-mist"] .titlebar {
+  height: var(--titlebar-h);
+  padding: 0 12px 0 26px;
+  background: transparent;
+  border-bottom: 0;
+  transition: background-color 220ms var(--ease-soft);
+}
+
+html[data-skin="leafy-mist"][data-bg="on"] .titlebar {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+html[data-skin="leafy-mist"] .brand {
+  gap: 7px;
+}
+
+html[data-skin="leafy-mist"] .brand-clover {
+  filter: drop-shadow(0 5px 9px rgba(24, 111, 80, 0.22));
+  --clover-a: #8bd7b2;
+  --clover-b: #2c9f70;
+  --clover-core: #eac975;
+  --clover-stem: #267f5c;
+  --clover-vein: rgba(255, 255, 255, 0.5);
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"] .brand-clover {
+  --clover-a: #9be6c4;
+  --clover-b: #5fc398;
+  --clover-core: #f0d58f;
+  --clover-stem: #7ac7a3;
+  --clover-vein: rgba(20, 42, 33, 0.45);
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.28));
+}
+
+html[data-skin="leafy-mist"] .brand-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+html[data-skin="leafy-mist"] .brand-kicker {
+  display: inline;
+  margin-left: 1px;
+  padding-top: 2px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+}
+
+html[data-skin="leafy-mist"] .win-controls {
+  gap: 3px;
+}
+
+html[data-skin="leafy-mist"] .win-btn {
+  width: 34px;
+  height: 30px;
+  border-radius: 10px;
+  color: var(--text-secondary);
+  transition: background-color 160ms ease, color 160ms ease, transform 140ms var(--ease-out);
+}
+
+html[data-skin="leafy-mist"] .win-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+html[data-skin="leafy-mist"] .win-btn:active {
+  transform: scale(0.92);
+}
+
+html[data-skin="leafy-mist"] .win-btn.close:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+html[data-skin="leafy-mist"] .app-body {
+  padding: 0 16px 16px 12px;
+  gap: 18px;
+}
+
+/* 悬浮胶囊侧栏：独立圆角浮岛，始终展开图标 + 文字 */
+html[data-skin="leafy-mist"] .sidebar {
+  width: var(--sidebar-w);
+  padding: 12px 10px 11px;
+  margin: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-float);
+  position: relative;
+  overflow: hidden;
+  transition: background-color 220ms var(--ease-soft), border-color 220ms var(--ease-soft), box-shadow 260ms ease;
+}
+
+html[data-skin="leafy-mist"] .sidebar::before {
+  /* 左上角一圈很淡的叶脉弧光，让浮岛有呼吸感而不抢内容 */
+  content: "";
+  position: absolute;
+  top: -36px;
+  right: -42px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(40, 155, 108, 0.13), transparent 68%);
+  pointer-events: none;
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"] .sidebar::before {
+  background: radial-gradient(circle, rgba(116, 214, 170, 0.1), transparent 68%);
+}
+
+html[data-skin="leafy-mist"][data-bg="on"] .sidebar {
+  background: var(--bg-surface);
+  backdrop-filter: blur(20px) saturate(1.08);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+/* 雾面侧栏让壁纸透出后，非选中项与窗口控件的 secondary 在浅色壁纸上可能
+ * 跌破 4.5:1；开启壁纸时统一提到 primary，选中项仍由 accent-ink + 胶囊底强调。 */
+html[data-skin="leafy-mist"][data-bg="on"] .titlebar :is(.brand-name, .brand-kicker),
+html[data-skin="leafy-mist"][data-bg="on"] .titlebar .win-btn,
+html[data-skin="leafy-mist"][data-bg="on"] .sidebar .nav-item:not(.is-active) {
+  color: var(--text-primary);
+}
+
+html[data-skin="leafy-mist"][data-bg="on"] .sidebar .nav-item:not(.is-active) .nav-icon {
+  opacity: 0.72;
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"][data-bg="on"] .sidebar {
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+/* 无壁纸时的淡叶脉角标纹理：只作右上角氛围，不抢文字；开启壁纸后让位给图片。 */
+html[data-skin="leafy-mist"][data-bg="off"] .app-shell::after {
+  content: "";
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  width: 360px;
+  height: 360px;
+  z-index: 0;
+  pointer-events: none;
+  background: url("./assets/themes/leafy-mist/leaf-corner.svg") no-repeat center / contain;
+  opacity: 0.85;
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"][data-bg="off"] .app-shell::after {
+  opacity: 0.42;
+}
+
+html[data-skin="leafy-mist"] .nav {
+  position: relative;
+  gap: 6px;
+  z-index: 1;
+}
+
+html[data-skin="leafy-mist"] .nav-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(221, 242, 231, 0.96), rgba(206, 236, 221, 0.88));
+  border: 1px solid rgba(40, 155, 108, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 10px 20px -16px rgba(24, 101, 74, 0.5);
+  transition: transform 420ms var(--ease-spring), height 260ms var(--ease-out), background-color 220ms ease, border-color 220ms ease;
+  will-change: transform;
+  z-index: 0;
+  pointer-events: none;
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"] .nav-pill {
+  background: linear-gradient(135deg, rgba(116, 214, 170, 0.18), rgba(116, 214, 170, 0.08));
+  border-color: rgba(116, 214, 170, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 20px -16px rgba(0, 0, 0, 0.6);
+}
+
+html[data-skin="leafy-mist"] .nav-item {
+  z-index: 1;
+  height: 44px;
+  padding: 0 12px;
+  gap: 10px;
+  border-radius: 14px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  transition: color 180ms ease, transform 160ms var(--ease-out);
+}
+
+html[data-skin="leafy-mist"] .nav-item:hover {
+  background: transparent;
+  color: var(--text-primary);
+}
+
+html[data-skin="leafy-mist"] .nav-item:active {
+  transform: scale(0.985);
+}
+
+html[data-skin="leafy-mist"] .nav-item.is-active {
+  background: transparent;
+  color: var(--accent-ink);
+  font-weight: 650;
+}
+
+html[data-skin="leafy-mist"] .nav-item.is-active::before {
+  display: none;
+}
+
+html[data-skin="leafy-mist"] .nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  opacity: 0.88;
+  transition: opacity 180ms ease, color 180ms ease;
+}
+
+html[data-skin="leafy-mist"] .nav-item:hover .nav-icon {
+  opacity: 1;
+}
+
+html[data-skin="leafy-mist"] .nav-item:hover .nav-icon > svg {
+  animation: lm-icon-pop 340ms var(--ease-spring);
+}
+
+html[data-skin="leafy-mist"] .nav-item.is-active .nav-icon {
+  color: var(--accent-ink);
+  opacity: 1;
+}
+
+html[data-skin="leafy-mist"] .nav-label {
+  flex: 1 1 auto;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+html[data-skin="leafy-mist"] .nav-badge {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent-gold);
+  color: #3b2a0b;
+  font-size: 10.5px;
+  font-weight: 750;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 2.5px var(--bg-card), 0 2px 8px -3px rgba(120, 82, 18, 0.55);
+  animation: lm-badge-pop 320ms var(--ease-spring) both;
+}
+
+html[data-skin="leafy-mist"][data-bg="on"] .nav-badge {
+  box-shadow: 0 0 0 2px rgba(250, 253, 251, 0.75), 0 2px 8px -3px rgba(120, 82, 18, 0.55);
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"] .nav-badge {
+  color: #2b1f08;
+  box-shadow: 0 0 0 2.5px var(--bg-card), 0 2px 8px -3px rgba(0, 0, 0, 0.55);
+}
+
+html[data-skin="leafy-mist"] .sidebar-footer {
+  display: none;
+}
+
+html[data-skin="leafy-mist"] .sidebar-breeze {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 10px 10px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, var(--accent-softer), transparent 90%), var(--bg-surface-variant);
+  border: 1px solid var(--border);
+}
+
+html[data-skin="leafy-mist"] .sidebar-breeze .ui-clover {
+  --clover-a: #9bdcbf;
+  --clover-b: #62bd97;
+  --clover-core: #eac975;
+  --clover-stem: #7cbf9f;
+  --clover-vein: rgba(255, 255, 255, 0.35);
+  opacity: 0.95;
+  flex: 0 0 auto;
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"] .sidebar-breeze .ui-clover {
+  --clover-a: #69b393;
+  --clover-b: #3d7d64;
+  --clover-core: #d2b66e;
+  --clover-stem: #679e85;
+  --clover-vein: rgba(20, 42, 33, 0.35);
+}
+
+html[data-skin="leafy-mist"] .sidebar-breeze-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+html[data-skin="leafy-mist"] .sidebar-breeze-text strong {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+}
+
+html[data-skin="leafy-mist"] .sidebar-breeze-text span {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+html[data-skin="leafy-mist"] .content {
+  padding: 0 6px 20px 0;
+  scrollbar-gutter: stable;
+}
+
+html[data-skin="leafy-mist"] .page-head {
+  margin: 4px 0 16px;
+}
+
+html[data-skin="leafy-mist"] .page-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.28;
+  color: var(--text-primary);
+}
+
+html[data-skin="leafy-mist"] .page-subtitle {
+  margin: 5px 0 0;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+html[data-skin="leafy-mist"] .page-transition.is-forward {
+  animation: lm-page-forward 260ms var(--ease-out) both;
+}
+
+html[data-skin="leafy-mist"] .page-transition.is-back {
+  animation: lm-page-back 260ms var(--ease-out) both;
+}
+
+@keyframes lm-page-forward {
+  from { opacity: 0; transform: translate3d(16px, 4px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes lm-page-back {
+  from { opacity: 0; transform: translate3d(-14px, 4px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* 主题切换时的一次柔光扩散：只动 transform / opacity，不动布局 */
+.theme-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.theme-wash::before {
+  content: "";
+  position: absolute;
+  top: -34%;
+  right: -12%;
+  width: 72%;
+  height: 90%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--hero-glow, var(--accent)) 0%, transparent 66%);
+  opacity: 0;
+  transform: scale(0.86);
+  animation: lm-ripple 420ms var(--ease-soft) both;
+  will-change: transform, opacity;
+}
+
+html[data-skin="leafy-mist"] .content :where(.card) {
+  border-radius: var(--radius-card);
+  border-color: var(--border);
+  background: var(--bg-card);
+}
+
+html[data-skin="leafy-mist"] .btn {
+  height: 34px;
+  padding: 0 15px;
+  border-radius: var(--radius-control);
+  background: var(--accent-solid);
+  color: var(--accent-fg);
+  font-weight: 600;
+  box-shadow: var(--btn-shadow);
+  transition: background-color 160ms ease, transform 160ms var(--ease-spring), box-shadow 180ms ease;
+}
+
+html[data-skin="leafy-mist"] .btn:hover:not(:disabled) {
+  background: var(--accent-solid-hover);
+  transform: translateY(-1px);
+}
+
+html[data-skin="leafy-mist"] .btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* 壁纸开启时，给带 lm-glass 标记的主要表面加霜面（只加在卡片级，不嵌套大面积模糊） */
+html[data-skin="leafy-mist"][data-bg="on"] .lm-glass {
+  backdrop-filter: blur(18px) saturate(1.08);
+}
+
+/* 壁纸开启时，直接落在壁纸上的标题、提示与日志元信息也套一层小雾面，
+ * 避免浅色壁纸下 secondary 文案直接叠在亮色图片上失去对比度。 */
+html[data-skin="leafy-mist"][data-bg="on"] .content .page-head,
+html[data-skin="leafy-mist"][data-bg="on"] .content .lm-home-head,
+html[data-skin="leafy-mist"][data-bg="on"] .content .lm-sc-hint,
+html[data-skin="leafy-mist"][data-bg="on"] .content .lm-log-meta {
+  background: var(--bg-card-floating);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(14px) saturate(1.06);
+}
+
+html[data-skin="leafy-mist"][data-bg="on"] .content .page-head {
+  width: fit-content;
+  max-width: 100%;
+  margin: 2px 0 14px;
+  padding: 8px 15px 9px;
+  border-radius: 18px;
+}
+
+html[data-skin="leafy-mist"][data-bg="on"] .content .lm-home-head {
+  margin-top: -2px;
+  padding: 8px 14px;
+  border-radius: 18px;
+}
+
+html[data-skin="leafy-mist"][data-bg="on"] .content .lm-sc-hint {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 7px 12px;
+  border-radius: 14px;
+}
+
+html[data-skin="leafy-mist"][data-bg="on"] .content .lm-log-meta {
+  padding: 6px 12px;
+  border-radius: 14px;
+}
+
+html[data-skin="leafy-mist"] :is(
+  .page-head,
+  .page-title,
+  .page-subtitle,
+  .card,
+  .nav-item,
+  .brand-name,
+  .brand-kicker
+) {
+  transition: color 220ms var(--ease-soft), background-color 220ms var(--ease-soft), border-color 220ms var(--ease-soft);
 }

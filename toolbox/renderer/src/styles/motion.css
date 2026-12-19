@@ -1,0 +1,99 @@
+/* 全覆盖但克制的动效关键帧。只动 transform / opacity / 颜色类属性。 */
+
+@keyframes lm-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lm-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lm-pop-in {
+  0% { opacity: 0; transform: scale(0.94) translateY(6px); }
+  70% { opacity: 1; transform: scale(1.015) translateY(-1px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes lm-pop-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.94) translateY(4px); }
+}
+
+@keyframes lm-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes lm-halo {
+  0% { transform: scale(0.8); opacity: 0.65; }
+  75%, 100% { transform: scale(2.1); opacity: 0; }
+}
+
+@keyframes lm-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes lm-breathe {
+  0%, 100% { opacity: 0.6; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.015); }
+}
+
+@keyframes lm-icon-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.16) rotate(-4deg); }
+  100% { transform: scale(1); }
+}
+
+@keyframes lm-badge-pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  65% { transform: scale(1.14); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes lm-log-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes lm-ripple {
+  0% { opacity: 0; transform: scale(0.86); }
+  25% { opacity: 0.55; }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+
+@keyframes lm-check-in {
+  0% { opacity: 0; transform: scale(0.5) rotate(-18deg); }
+  70% { opacity: 1; transform: scale(1.1) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes lm-shimmer {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(220%); }
+}
+
+/* 环境微动效静息门（由 App.tsx 控制）：
+ * 窗口失焦 / 隐藏 / 静置 3 秒后，只暂停无限循环的装饰动画；
+ * 有限入场、Toast、Spinner、拖放/按键捕获反馈照常播放，避免切页时被“按停”在 0% 透明度。 */
+html[data-ambient="quiet"] .lm-home-hero-art,
+html[data-ambient="quiet"] .lm-home-hero-status.is-live .lm-home-hero-status-dot::after,
+html[data-ambient="quiet"] .lm-home-skel-dot,
+html[data-ambient="quiet"] .lm-home-skel-line,
+html[data-ambient="quiet"] .lm-log-auto.is-on .lm-log-live-dot::after,
+html[data-ambient="quiet"] .lm-pl-state-halo,
+html[data-ambient="quiet"] .ui-empty-art {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

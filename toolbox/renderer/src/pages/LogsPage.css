@@ -245,3 +245,838 @@
   color: var(--text-tertiary);
   font-family: "Segoe UI Variable", "Microsoft YaHei UI", sans-serif;
 }
+
+/* ══════════════════════════════════════════════════════════════
+ * leafy-mist · 晨露工坊 日志页
+ * 新视觉全部收在 html[data-skin="leafy-mist"] 作用域内，classic 不受影响。
+ * ══════════════════════════════════════════════════════════════ */
+
+/* 内容区高度：标题区 + 底部留白都算进去，720 / 560 高度都不把整页顶出滚动条 */
+html[data-skin="leafy-mist"] .lp {
+  gap: 12px;
+  height: calc(100vh - 178px);
+  min-height: 320px;
+  margin-top: 0;
+}
+
+/* ── 顶部雾面筛选面板 ── */
+html[data-skin="leafy-mist"] .lm-log-toolbar {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 11px 13px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+  transition: background-color 220ms var(--ease-soft), border-color 220ms var(--ease-soft);
+}
+
+/* 左上晨露 + 右下暖金的极淡晕染，给雾面一点呼吸感，不抢正文 */
+html[data-skin="leafy-mist"] .lm-log-toolbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(380px 130px at 0% 0%, var(--accent-softer), transparent 72%),
+    radial-gradient(300px 130px at 100% 100%, var(--accent-gold-soft), transparent 78%);
+  opacity: 0.9;
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"] .lm-log-toolbar::before {
+  /* 深色下压到很淡，避免抬亮底色影响小字对比度 */
+  opacity: 0.42;
+}
+
+html[data-skin="leafy-mist"] .lm-log-toolbar > * {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-skin="leafy-mist"] .lm-log-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  min-width: 0;
+}
+
+html[data-skin="leafy-mist"] .lm-log-row.is-tools {
+  gap: 8px;
+}
+
+html[data-skin="leafy-mist"] .lm-log-seg {
+  flex: 0 0 auto;
+}
+
+/* 深色下共享 Segmented 的滑块与轨道同色，靠阴影不够清楚：本页切回实心翡翠 */
+html[data-skin="leafy-mist"][data-theme="dark"] .lm-log-seg .ui-seg-thumb {
+  background: var(--accent-solid);
+  box-shadow: 0 4px 12px -8px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"] .lm-log-seg .ui-seg-item.is-active {
+  color: var(--accent-fg);
+}
+
+/* 级别胶囊：始终保留圆点位置，激活时只做缩放淡入，宽度不抖 */
+html[data-skin="leafy-mist"] .lm-log-levels {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  min-width: 0;
+}
+
+html[data-skin="leafy-mist"] .lm-log-chip {
+  --chip-soft: var(--bg-surface-variant);
+  --chip-ink: var(--text-primary);
+  --chip-line: transparent;
+  --chip-dot: var(--text-tertiary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 180ms ease,
+    transform 140ms var(--ease-out);
+}
+
+html[data-skin="leafy-mist"] .lm-log-chip:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+html[data-skin="leafy-mist"] .lm-log-chip:active {
+  transform: scale(0.96);
+}
+
+html[data-skin="leafy-mist"] .lm-log-chip.is-active {
+  background: var(--chip-soft);
+  border-color: var(--chip-line);
+  color: var(--chip-ink);
+  font-weight: 650;
+}
+
+html[data-skin="leafy-mist"] .lm-log-chip-dot {
+  flex: 0 0 auto;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--chip-dot);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 180ms ease, transform 240ms var(--ease-spring);
+}
+
+html[data-skin="leafy-mist"] .lm-log-chip.is-active .lm-log-chip-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 全部 · 翡翠实心（accent-solid + accent-fg 达 AA） */
+html[data-skin="leafy-mist"] .lm-log-chip.is-all {
+  --chip-soft: var(--accent-solid);
+  --chip-ink: var(--accent-fg);
+  --chip-line: transparent;
+  --chip-dot: var(--accent-fg);
+}
+
+html[data-skin="leafy-mist"] .lm-log-chip.is-all.is-active {
+  box-shadow: var(--btn-shadow);
+}
+
+html[data-skin="leafy-mist"] .lm-log-chip.is-all.is-active:hover {
+  background: var(--accent-solid-hover);
+  color: var(--accent-fg);
+}
+
+/* 调试 · 中性灰绿（surface-variant + text-secondary） */
+html[data-skin="leafy-mist"] .lm-log-chip.is-debug {
+  --chip-soft: var(--bg-surface-variant);
+  --chip-ink: var(--text-secondary);
+  --chip-line: color-mix(in srgb, var(--text-tertiary) 36%, transparent);
+  --chip-dot: var(--text-tertiary);
+}
+
+/* 信息 · 薄荷（mint + accent-ink） */
+html[data-skin="leafy-mist"] .lm-log-chip.is-info {
+  --chip-soft: var(--mint);
+  --chip-ink: var(--accent-ink);
+  --chip-line: color-mix(in srgb, var(--accent) 36%, transparent);
+  --chip-dot: var(--accent);
+}
+
+/* 警告 · 暖金（peach + warning-ink） */
+html[data-skin="leafy-mist"] .lm-log-chip.is-warn {
+  --chip-soft: var(--peach);
+  --chip-ink: var(--warning-ink);
+  --chip-line: color-mix(in srgb, var(--warning) 46%, transparent);
+  --chip-dot: var(--warning);
+}
+
+/* 错误 · 柔珊瑚（danger-soft + danger-ink） */
+html[data-skin="leafy-mist"] .lm-log-chip.is-error {
+  --chip-soft: var(--danger-soft);
+  --chip-ink: var(--danger-ink);
+  --chip-line: color-mix(in srgb, var(--danger) 42%, transparent);
+  --chip-dot: var(--danger);
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"] .lm-log-chip.is-error {
+  --chip-soft: color-mix(in srgb, var(--danger) 9%, var(--bg-elevated));
+}
+
+/* 自动刷新：圆点 + 文案 + 共享 Switch；历史模式整体降透明度 */
+html[data-skin="leafy-mist"] .lm-log-auto {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-left: 4px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  user-select: none;
+}
+
+html[data-skin="leafy-mist"] .lm-log-auto-label {
+  transition: opacity 180ms ease, color 180ms ease;
+}
+
+html[data-skin="leafy-mist"] .lm-log-auto.is-off .lm-log-auto-label {
+  opacity: 0.55;
+}
+
+html[data-skin="leafy-mist"] .lm-log-live-dot {
+  position: relative;
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  opacity: 0.55;
+  transition: background-color 200ms ease, opacity 200ms ease;
+}
+
+html[data-skin="leafy-mist"] .lm-log-auto.is-on .lm-log-live-dot {
+  background: var(--accent);
+  opacity: 1;
+}
+
+html[data-skin="leafy-mist"] .lm-log-auto.is-on .lm-log-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  pointer-events: none;
+  animation: lm-halo 2.6s var(--ease-out) infinite;
+}
+
+/* 搜索框：胶囊底 + 左侧放大镜 + 有内容时出现清除按钮 */
+html[data-skin="leafy-mist"] .lm-log-search {
+  position: relative;
+  flex: 1 1 180px;
+  min-width: 150px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+html[data-skin="leafy-mist"] .lm-log-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  display: inline-flex;
+  transform: translateY(-50%);
+  color: var(--text-tertiary);
+  pointer-events: none;
+  transition: color 180ms ease;
+}
+
+html[data-skin="leafy-mist"] .lm-log-search-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 34px 0 35px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+  transition:
+    border-color 180ms ease,
+    box-shadow 200ms ease,
+    background-color 180ms ease;
+}
+
+html[data-skin="leafy-mist"] .lm-log-search-input::placeholder {
+  color: var(--text-tertiary);
+  opacity: 0.94;
+}
+
+html[data-skin="leafy-mist"] .lm-log-search-input::-webkit-search-cancel-button,
+html[data-skin="leafy-mist"] .lm-log-search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+html[data-skin="leafy-mist"] .lm-log-search:focus-within .lm-log-search-input {
+  border-color: color-mix(in srgb, var(--accent) 62%, transparent);
+  background: var(--bg-elevated);
+  box-shadow: var(--focus-ring);
+}
+
+html[data-skin="leafy-mist"] .lm-log-search:focus-within .lm-log-search-icon {
+  color: var(--accent-ink);
+}
+
+html[data-skin="leafy-mist"] .lm-log-search-clear {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  /* 用负外边距居中，不用 transform：让 lm-pop-in / 按下缩放都能独立生效 */
+  margin-top: -11px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: var(--text-tertiary);
+  animation: lm-pop-in 180ms var(--ease-out) backwards;
+  transition: background-color 150ms ease, color 150ms ease, transform 140ms var(--ease-out);
+}
+
+html[data-skin="leafy-mist"] .lm-log-search-clear:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+html[data-skin="leafy-mist"] .lm-log-search-clear:active {
+  transform: scale(0.9);
+}
+
+/* 来源过滤胶囊：从插件概览带过来，可一键清除 */
+html[data-skin="leafy-mist"] .lm-log-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 200px;
+  height: 32px;
+  padding: 0 4px 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 11.5px;
+  white-space: nowrap;
+  animation: lm-pop-in 220ms var(--ease-out) both;
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"] .lm-log-source {
+  background: var(--bg-surface-variant);
+  border-color: color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+html[data-skin="leafy-mist"] .lm-log-source > .ui-icon {
+  flex: 0 0 auto;
+}
+
+html[data-skin="leafy-mist"] .lm-log-source-label {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+}
+
+html[data-skin="leafy-mist"] .lm-log-source-code {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+
+html[data-skin="leafy-mist"] .lm-log-source-clear {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: var(--accent-ink);
+  transition: background-color 150ms ease, transform 150ms var(--ease-out);
+}
+
+html[data-skin="leafy-mist"] .lm-log-source-clear:hover {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+html[data-skin="leafy-mist"] .lm-log-source-clear:active {
+  transform: scale(0.88);
+}
+
+/* 操作按钮：刷新=翡翠实心，清空=柔珊瑚描边 */
+html[data-skin="leafy-mist"] .lm-log-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+html[data-skin="leafy-mist"] .lm-log-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  min-width: 74px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease,
+    box-shadow 180ms ease,
+    transform 160ms var(--ease-spring);
+}
+
+html[data-skin="leafy-mist"] .lm-log-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+html[data-skin="leafy-mist"] .lm-log-btn:disabled {
+  cursor: default;
+}
+
+html[data-skin="leafy-mist"] .lm-log-btn .ui-spinner {
+  width: 13px;
+  height: 13px;
+  border-width: 1.7px;
+  opacity: 0.9;
+}
+
+html[data-skin="leafy-mist"] .lm-log-btn.is-refresh {
+  background: var(--accent-solid);
+  color: var(--accent-fg);
+  box-shadow: var(--btn-shadow);
+}
+
+html[data-skin="leafy-mist"] .lm-log-btn.is-refresh:hover:not(:disabled) {
+  background: var(--accent-solid-hover);
+  transform: translateY(-1px);
+}
+
+html[data-skin="leafy-mist"] .lm-log-btn.is-refresh:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+}
+
+html[data-skin="leafy-mist"] .lm-log-btn.is-refresh:disabled:not(.is-busy) {
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+html[data-skin="leafy-mist"] .lm-log-btn-glyph {
+  transition: transform 260ms var(--ease-spring);
+}
+
+html[data-skin="leafy-mist"] .lm-log-btn.is-refresh:hover:not(:disabled) .lm-log-btn-glyph {
+  transform: rotate(75deg);
+}
+
+html[data-skin="leafy-mist"] .lm-log-btn-check {
+  animation: lm-check-in 280ms var(--ease-spring) both;
+}
+
+html[data-skin="leafy-mist"] .lm-log-btn.is-danger {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--danger) 42%, transparent);
+  color: var(--danger-ink);
+}
+
+html[data-skin="leafy-mist"] .lm-log-btn.is-danger:hover:not(:disabled),
+html[data-skin="leafy-mist"] .lm-log-btn.is-danger.is-done {
+  background: var(--danger-soft);
+  border-color: color-mix(in srgb, var(--danger) 62%, transparent);
+}
+
+html[data-skin="leafy-mist"] .lm-log-btn.is-danger:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+html[data-skin="leafy-mist"] .lm-log-btn.is-danger:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+}
+
+html[data-skin="leafy-mist"] .lm-log-btn.is-danger:disabled {
+  opacity: 0.72;
+}
+
+html[data-skin="leafy-mist"] .lm-log-btn.is-danger.is-busy:disabled {
+  opacity: 1;
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"] .lm-log-btn.is-danger:hover:not(:disabled),
+html[data-skin="leafy-mist"][data-theme="dark"] .lm-log-btn.is-danger.is-done {
+  background: color-mix(in srgb, var(--danger) 8%, var(--bg-elevated));
+}
+
+/* ── meta 行：路径 / 文件数与大小 / 条数 / 复制路径 ── */
+html[data-skin="leafy-mist"] .lm-log-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 0 4px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+html[data-skin="leafy-mist"] .lm-log-meta-path {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 160px;
+  min-width: 0;
+  color: var(--text-secondary);
+}
+
+html[data-skin="leafy-mist"] .lm-log-meta-path > .ui-icon {
+  flex: 0 0 auto;
+  opacity: 0.85;
+}
+
+html[data-skin="leafy-mist"] .lm-log-path {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11px;
+  color: var(--text-secondary);
+  user-select: text;
+}
+
+html[data-skin="leafy-mist"] .lm-log-meta-files {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-skin="leafy-mist"] .lm-log-meta-count {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-skin="leafy-mist"] .lm-log-count-num {
+  display: inline-block;
+  color: var(--accent-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  transform-origin: center bottom;
+  animation: lm-badge-pop 260ms var(--ease-spring) both;
+}
+
+html[data-skin="leafy-mist"] .lm-log-meta-kind {
+  color: var(--text-secondary);
+}
+
+html[data-skin="leafy-mist"] .lm-log-copy {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 26px;
+  min-width: 84px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  color: var(--accent-ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 140ms var(--ease-out);
+}
+
+html[data-skin="leafy-mist"] .lm-log-copy:hover:not(:disabled),
+html[data-skin="leafy-mist"] .lm-log-copy.is-copied {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+html[data-skin="leafy-mist"] .lm-log-copy:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+html[data-skin="leafy-mist"] .lm-log-copy:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"] .lm-log-copy:hover:not(:disabled),
+html[data-skin="leafy-mist"][data-theme="dark"] .lm-log-copy.is-copied {
+  background: var(--bg-surface-variant);
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+html[data-skin="leafy-mist"] .lm-log-copy-check {
+  animation: lm-check-in 280ms var(--ease-spring) both;
+}
+
+/* ── 页内提示条（错误 / 说明） ── */
+html[data-skin="leafy-mist"] .lm-log-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  user-select: text;
+  animation: lm-fade-up 200ms var(--ease-out) both;
+}
+
+html[data-skin="leafy-mist"] .lm-log-banner > .ui-icon {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+html[data-skin="leafy-mist"] .lm-log-banner > span {
+  min-width: 0;
+  white-space: pre-wrap;
+}
+
+html[data-skin="leafy-mist"] .lm-log-banner.is-error {
+  background: var(--danger-soft);
+  border-color: color-mix(in srgb, var(--danger) 34%, transparent);
+  color: var(--danger-ink);
+}
+
+html[data-skin="leafy-mist"] .lm-log-banner.is-note {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 26%, transparent);
+  color: var(--accent-ink);
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"] .lm-log-banner.is-error {
+  background: color-mix(in srgb, var(--danger) 8%, var(--bg-elevated));
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"] .lm-log-banner.is-note {
+  background: var(--bg-surface-variant);
+  border-color: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+/* ── 日志列表卡片：占满剩余高度，内部滚动 ── */
+html[data-skin="leafy-mist"] .lm-log-list {
+  --lm-log-cols: 160px 50px 96px minmax(0, 1fr);
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+  transition: background-color 220ms var(--ease-soft), border-color 220ms var(--ease-soft);
+}
+
+html[data-skin="leafy-mist"] .lm-log-head {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: var(--lm-log-cols);
+  gap: 10px;
+  align-items: center;
+  padding: 8px 16px;
+  background: color-mix(in srgb, var(--bg-surface-variant) 48%, transparent);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-tertiary);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+html[data-skin="leafy-mist"] .lm-log-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 0 6px;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  outline: none;
+}
+
+html[data-skin="leafy-mist"] .lm-log-scroll:focus-visible {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+}
+
+/* 每行：时间 / 级别胶囊 / 来源标签 / 消息 */
+html[data-skin="leafy-mist"] .lm-log-item {
+  display: grid;
+  grid-template-columns: var(--lm-log-cols);
+  gap: 10px;
+  align-items: start;
+  margin: 0 6px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  transition: background-color 140ms ease;
+}
+
+/* 用不透明混色做 hover：避免半透明叠层在深色下把时间小字对比度拉低 */
+html[data-skin="leafy-mist"] .lm-log-item:hover {
+  background: color-mix(in srgb, var(--bg-surface-variant) 62%, var(--bg-card));
+}
+
+html[data-skin="leafy-mist"] .lm-log-item.is-new {
+  animation: lm-log-in 220ms var(--ease-out) both;
+}
+
+html[data-skin="leafy-mist"] .lm-log-time {
+  color: var(--text-tertiary);
+  font-size: 11.5px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  user-select: text;
+}
+
+html[data-skin="leafy-mist"] .lm-log-badge {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  margin-top: 1px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  font-family: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* 语义级别胶囊：全部使用不透明底色 + -ink 文字，hover 时不掉对比度 */
+html[data-skin="leafy-mist"] .lm-log-badge.is-debug {
+  background: var(--bg-surface-variant);
+  color: var(--text-secondary);
+}
+
+html[data-skin="leafy-mist"] .lm-log-badge.is-info {
+  background: var(--mint);
+  color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+html[data-skin="leafy-mist"] .lm-log-badge.is-warn {
+  background: var(--peach);
+  color: var(--warning-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warning) 34%, transparent);
+}
+
+html[data-skin="leafy-mist"] .lm-log-badge.is-error {
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--danger) 36%, transparent);
+}
+
+html[data-skin="leafy-mist"][data-theme="dark"] .lm-log-badge.is-error {
+  background: color-mix(in srgb, var(--danger) 9%, var(--bg-elevated));
+}
+
+html[data-skin="leafy-mist"] .lm-log-src {
+  justify-self: start;
+  display: block;
+  max-width: 100%;
+  height: 18px;
+  margin-top: 1px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-variant);
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: text;
+}
+
+html[data-skin="leafy-mist"] .lm-log-msg {
+  min-width: 0;
+  color: var(--text-primary);
+  font-size: 12px;
+  line-height: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  user-select: text;
+}
+
+html[data-skin="leafy-mist"] .lm-log-item.is-error .lm-log-msg {
+  color: var(--danger-ink);
+}
+
+/* 空状态：共享 EmptyState（art="logs" compact）居中 */
+html[data-skin="leafy-mist"] .lm-log-empty-wrap {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 8px 12px;
+}
+
+html[data-skin="leafy-mist"] .lm-log-empty {
+  animation: lm-fade-in 220ms var(--ease-out) both;
+}
