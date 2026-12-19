@@ -2217,7 +2217,7 @@ dependencies = [
 
 [[package]]
 name = "plugin-api"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -3342,7 +3342,7 @@ checksum = "009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a"
 
 [[package]]
 name = "toolbox-app"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "plugin-api",
  "serde",
@@ -3356,7 +3356,7 @@ dependencies = [
 
 [[package]]
 name = "toolbox-cli"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "clap",
  "plugin-api",
@@ -3368,7 +3368,7 @@ dependencies = [
 
 [[package]]
 name = "toolbox-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "plugin-api",
  "serde",
@@ -3379,7 +3379,7 @@ dependencies = [
 
 [[package]]
 name = "toolbox-win"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde",
  "windows-sys 0.59.0",
@@ -3832,7 +3832,7 @@ checksum = "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
 
 [[package]]
 name = "window-closer"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "plugin-api",
  "serde",
@@ -4236,7 +4236,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "0.1.0"
+version = "0.2.0"
 
 [[package]]
 name = "yoke"

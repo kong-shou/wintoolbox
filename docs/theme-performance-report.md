@@ -1,7 +1,7 @@
 # WinToolbox 双轴主题与动效 · 性能实测报告
 
 日期：2026-12-19  
-构建：WinToolbox v0.1.0 release（`toolbox-app.exe`，含最终前端包）  
+构建：WinToolbox v0.2.0 release（`toolbox-app.exe`，含最终前端包；性能测试在版本号 bump 前用同一份功能代码的 release 构建完成）  
 脚本：`scripts/theme-perf.mjs`（Chrome DevTools Protocol，驱动真实 WebView2 页面）  
 配套文档：[theme-design-spec.md](theme-design-spec.md)（Token / 对比度 / 动效矩阵）、[theme-assets.md](theme-assets.md)（资产清单）
 

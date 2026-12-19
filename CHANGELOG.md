@@ -2,11 +2,34 @@
 
 ## [Unreleased]
 
-- Starter/core edition layout: separated top-level `toolbox/` (core & frontend) and `plugins/` (extensions).
-- Retained `plugins/window-closer/` as a minimal example plugin alongside `plugins/_template/` and dynamic `.dll` loading.
-- Allowed packaging portable archives and GitHub releases with zero dynamic `.dll` plugins present.
-- Updated `xtask new-plugin`, scripts, CI workflows, and documentation for the new layout.
+## [0.2.0] - 2026-12-19
 
-## [0.1.0]
+### Added
 
-- Initial WinToolbox release (GUI + CLI + plugin runtime + scheduler + logging + backup/restore).
+- **双轴主题系统**：`classic`（经典，默认且保持原外观）与 `leafy-mist`（晨露工坊）两条皮肤轴，叠加原有 `light / dark / system` 明暗轴。`leafy-mist` 随明暗自动切换「晨露叶雾」与「月夜叶雾」。
+- **实时热切换**：设置页选择皮肤、明暗模式、强调色或壁纸参数后毫秒级生效，无需重启；同步写入 `config.json` 并通过 `localStorage` 镜像让冷启动首帧即匹配外观。
+- **设置页实时微缩预览**：经典 / 晨露工坊选择卡带纯 CSS 微缩窗口，随当前明暗与强调色变化；晨露工坊自动锁定「翡翠 × 暖金」专属配色。
+- **完整重绘的桌面界面**：浮岛胶囊侧栏与四叶草品牌顶栏、首页翡翠主状态卡 + Bento 快捷卡 + 可折叠环境健康度、插件页分类列表 + `概览 | 配置 | 日志` 分段与表单美化、计划 / 日志 / 设置全页统一设计语言。
+- **视觉资产**：晨露叶雾 / 月夜叶雾主状态卡插画、三张空状态插画、无壁纸模式右上角淡叶脉角标纹理；全部随前端包本地内嵌，无外链依赖。
+- **交互动效体系**：侧栏胶囊滑块弹性位移、方向性切页、列表交错入场、按钮/卡片按压回弹、共享 Switch / Segmented 控件、网格行折叠、Toast / Confirm / 右键菜单保留退场的浮层、拖放覆盖层、日志新项轻滑入等；完整支持 `prefers-reduced-motion`。
+- **环境微动效静息门**：窗口失焦、隐藏或 3 秒无输入后仅暂停无限装饰动画（主卡浮沉、运行光点、空态插画浮动），有输入立即恢复；有限入场、Spinner、Toast 等反馈不受影响。
+- **工程与文档**：新增 `docs/theme-design-spec.md`（设计规范、WCAG 2.1 对比度审计、动效矩阵）、`docs/theme-assets.md`（资产清单）、`docs/theme-performance-report.md`（A–D 场景性能实测）与可复现脚本 `scripts/theme-perf.mjs`。
+
+### Changed
+
+- **Starter / core edition 布局**：拆分顶层 `toolbox/`（核心与前端）与 `plugins/`（扩展）；保留 `plugins/window-closer/` 作为最小示例插件，与 `plugins/_template/` 及动态 `.dll` 加载机制并存。
+- 便携包与 GitHub Release 打包流程支持零动态 `.dll` 插件的纯核心版本。
+- 更新 `xtask new-plugin`、构建/分发脚本、CI 工作流及文档以匹配新布局。
+- `AppSettings` 新增向后兼容的 `skin` 字段（默认 `"classic"`）；旧 `config.json` 缺少该字段时无痛按经典外观读取，未知值自动回退到 `classic`。
+
+### Fixed
+
+- 提升浅色主卡次要文字、主卡胶囊、危险确认按钮、开关圆钮与键盘焦点环的非文本/文本对比度，满足 WCAG AA。
+- 壁纸开启时为主要标题、计划提示、日志元信息与侧栏非选中导航补足雾面底或提升文字层级，避免高亮壁纸下小字失去可读性。
+- 修正设置页强调色预览在「跟随系统」与实际明暗不一致时的取色。
+
+### Performance
+
+- 真实 WebView2 实测（1080×720，240 Hz 显示环境）：热切换 219.82 FPS / 平均 4.55 ms、五页往返 237.97 FPS / 4.20 ms、壁纸 + 模糊重交互 238.13 FPS / 4.20 ms；平均帧耗时均远低于 16.6 ms，无 >50 ms 主线程长任务。
+- 静息门将空闲 10 秒单核 CPU 占用从 43.37% 降至 0.31%（无壁纸）/ 0.00%（壁纸）。
+- 未增加运行时依赖或动画库；新增两套高清主视觉位于前端包资产中，安装包约 +4 MB。
