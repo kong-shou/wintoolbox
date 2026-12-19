@@ -20,7 +20,7 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot -Parent
 Set-Location $root
 
-$version = (Select-String -Path "crates\toolbox-app\Cargo.toml" -Pattern 'version\.workspace').Count
+$version = (Select-String -Path "toolbox\toolbox-app\Cargo.toml" -Pattern 'version\.workspace').Count
 if ($version -lt 1) { throw "unexpected Cargo.toml layout" }
 # workspace version is the single source of truth
 $workspaceVersion = (Get-Content "Cargo.toml" -Raw) -match 'version = "([0-9]+\.[0-9]+\.[0-9]+)"'
@@ -50,20 +50,25 @@ Copy-Item $cli $outDir
 # zip UTF-8 name flag, and a Chinese entry name shows up as mojibake in Explorer.
 Copy-Item "docs\portable-notes.txt" (Join-Path $outDir "README.txt")
 
-# Dynamic plugins (audio-lan / speech-lan) live in target\release\plugins\ and
-# are loaded from <exe dir>\plugins\. Stage them first, then ship the directory:
-# a portable build without it silently loses those plugins.
+# Dynamic cdylib plugins live in target\release\plugins\ and are loaded from
+# <exe dir>\plugins\. Stage them first, then ship the directory (empty is OK).
 Write-Host "==> staging dynamic plugins" -ForegroundColor DarkGray
 & (Join-Path $PSScriptRoot "stage-plugins.ps1") -Profile release -SkipBuild
 if ($LASTEXITCODE -ne 0) { throw "dynamic plugin staging failed (build release first)" }
 
 $pluginSrc = "target\release\plugins"
-$pluginDlls = @(Get-ChildItem $pluginSrc -Filter *.dll)
-if ($pluginDlls.Count -eq 0) { throw "no dynamic plugins in $pluginSrc" }
 $pluginOut = Join-Path $outDir "plugins"
-New-Item -ItemType Directory -Path $pluginOut | Out-Null
-$pluginDlls | Copy-Item -Destination $pluginOut -Force
-Write-Host ("    plugins: " + (($pluginDlls | ForEach-Object { $_.Name }) -join ", ")) -ForegroundColor Green
+New-Item -ItemType Directory -Force -Path $pluginOut | Out-Null
+$pluginDlls = @()
+if (Test-Path $pluginSrc) {
+    $pluginDlls = @(Get-ChildItem $pluginSrc -Filter *.dll)
+}
+if ($pluginDlls.Count -gt 0) {
+    $pluginDlls | Copy-Item -Destination $pluginOut -Force
+    Write-Host ("    plugins: " + (($pluginDlls | ForEach-Object { $_.Name }) -join ", ")) -ForegroundColor Green
+} else {
+    Write-Host "    plugins: (none - drop *.dll here)" -ForegroundColor DarkGray
+}
 
 $zip = "target\release\$name.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }

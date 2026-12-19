@@ -1,20 +1,13 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/plugin-api",
-    "crates/toolbox-win",
-    "crates/toolbox-core",
-    "crates/toolbox-cli",
-    "crates/toolbox-app",
-    "crates/xtask",
-    "crates/plugins/audio-lan",
-    "crates/plugins/controller-media",
-    "crates/plugins/av-merger",
-    "crates/plugins/bgi-log",
-    "crates/plugins/bgi-harvest",
-    "crates/plugins/video-compressor",
-    "crates/plugins/window-closer",
-    "crates/plugins/speech-lan",
+    "toolbox/plugin-api",
+    "toolbox/toolbox-win",
+    "toolbox/toolbox-core",
+    "toolbox/toolbox-cli",
+    "toolbox/toolbox-app",
+    "toolbox/xtask",
+    "plugins/window-closer",
 ]
 
 # toolbox-cli 与 toolbox-app 都依赖 toolbox-core / plugin-api，
@@ -51,9 +44,9 @@ windows-sys = { version = "0.59", features = [
     "Win32_Media_Audio",
     "Win32_Media_Multimedia",
 ] }
-plugin-api = { path = "crates/plugin-api" }
-toolbox-win = { path = "crates/toolbox-win" }
-toolbox-core = { path = "crates/toolbox-core" }
+plugin-api = { path = "toolbox/plugin-api" }
+toolbox-win = { path = "toolbox/toolbox-win" }
+toolbox-core = { path = "toolbox/toolbox-core" }
 
 [profile.release]
 lto = true

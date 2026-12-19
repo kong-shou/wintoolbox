@@ -1,4 +1,4 @@
-# Stage the cdylib plugins (audio-lan / speech-lan) where the host loads them.
+# Stage cdylib plugins where the host loads them.
 #
 # Why this exists: dynamic plugins are `crate-type = ["cdylib"]`. `cargo build`
 # drops `<name>.dll` in `target\<profile>\`, but the host only scans
@@ -29,7 +29,7 @@ $pluginDir = Join-Path $targetDir "plugins"
 
 # Discover every plugin crate that builds as a cdylib.
 $cdylibs = @()
-foreach ($toml in Get-ChildItem "crates\plugins\*\Cargo.toml") {
+foreach ($toml in Get-ChildItem "plugins\*\Cargo.toml") {
     $text = Get-Content $toml.FullName -Raw
     if ($text -notmatch 'crate-type\s*=\s*\[[^\]]*"cdylib"') { continue }
     $m = [regex]::Match($text, '(?m)^\s*name\s*=\s*"([^"]+)"')

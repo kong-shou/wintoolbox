@@ -31,12 +31,12 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: renderer/package-lock.json
+          cache-dependency-path: toolbox/renderer/package-lock.json
 
       # The Tauri app embeds renderer/dist at compile time; without it the
       # build script fails before Rust is even reached.
       - name: Build frontend
-        working-directory: renderer
+        working-directory: toolbox/renderer
         run: |
           npm ci
           npm run build

@@ -1,10 +1,18 @@
 # build artifacts
 /target
 **/target
-node_modules/
-renderer/dist/
-renderer/.vite/
+**/node_modules/
+toolbox/renderer/dist/
+toolbox/renderer/.vite/
 /dist/
+
+# Android companion projects (if added inside plugins/<id>/android)
+plugins/*/android/build/
+plugins/*/android/app/build/
+plugins/*/android/.gradle/
+plugins/*/android/local.properties
+plugins/*/android/legacy-apk/
+plugins/*/android/**/*.apk
 
 # native / editor noise
 *.pdb
@@ -16,6 +24,6 @@ Thumbs.db
 .vscode/
 .idea/
 
-# python scratch used by the dev-only GUI self-check scripts
+# python scratch
 __pycache__/
 *.pyc

@@ -26,10 +26,10 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: renderer/package-lock.json
+          cache-dependency-path: toolbox/renderer/package-lock.json
 
       - name: Build frontend
-        working-directory: renderer
+        working-directory: toolbox/renderer
         run: |
           npm ci
           npm run build
@@ -59,7 +59,9 @@ jobs:
           Copy-Item docs\portable-notes.txt (Join-Path $stage "README.txt")
           Copy-Item README.md, README.en.md, CHANGELOG.md, LICENSE $stage
           New-Item -ItemType Directory -Force -Path (Join-Path $stage "plugins") | Out-Null
-          Copy-Item target\release\plugins\*.dll (Join-Path $stage "plugins")
+          if (Test-Path target\release\plugins\*.dll) {
+            Copy-Item target\release\plugins\*.dll (Join-Path $stage "plugins")
+          }
 
           $zip = "dist\$name.zip"
           if (Test-Path $zip) { Remove-Item $zip -Force }

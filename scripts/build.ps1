@@ -88,8 +88,8 @@ $ErrorActionPreference = "Continue"
 & $cargo @CargoArgs 2>&1 | ForEach-Object { $_ }
 $code = $LASTEXITCODE
 
-# `cargo build` never puts cdylib plugins into target\<profile>\plugins\ — the
-# host only scans that directory, so without this step audio-lan / speech-lan
+# `cargo build` never puts cdylib plugins into target\<profile>\plugins\ -- the
+# host only scans that directory, so without this step dynamic plugins
 # silently disappear from the plugin list after a normal build.
 #   WINTOOLBOX_SKIP_STAGE breaks the recursion: stage-plugins.ps1 builds the
 #   cdylib crates through this same script.
